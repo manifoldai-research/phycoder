@@ -5,52 +5,69 @@
       "category": "real",
       "title": "Tic-tac-toe",
       "description": "A physical game of perception, strategy and placement.",
-      "src": "assets/real-tictactoe.mp4",
-      "poster": "assets/real-tictactoe.jpg",
+      "src": "assets/real-tictactoe-clean.mp4",
+      "poster": "assets/real-tictactoe-clean.jpg",
       "duration": 25,
       "recording": "Phycoder × Franka",
       "playback": "1.1× source playback",
       "source_start_seconds": 80,
-      "bytes": 1997524
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 1336,
+        "height": 1080,
+        "source_width": 1920,
+        "source_height": 1080
+      },
+      "bytes": 2911279,
+      "width": 1002,
+      "height": 810
     },
     {
       "id": "real-sudoku",
       "category": "real",
       "title": "Four-by-four Sudoku",
       "description": "Place the missing numbers while satisfying row, column and block constraints.",
-      "src": "assets/real-sudoku.mp4",
-      "poster": "assets/real-sudoku.jpg",
+      "src": "assets/real-sudoku-clean.mp4",
+      "poster": "assets/real-sudoku-clean.jpg",
       "duration": 35,
       "recording": "Phycoder × Franka",
       "playback": "2.5× source playback",
       "source_start_seconds": 77,
-      "bytes": 2481977
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 1336,
+        "height": 1080,
+        "source_width": 1920,
+        "source_height": 1080
+      },
+      "bytes": 3374607,
+      "width": 1002,
+      "height": 810
     },
     {
       "id": "real-puzzle",
       "category": "real",
       "title": "Sliding puzzle",
       "description": "Rearrange the numbered tiles through a sequence of legal moves.",
-      "src": "assets/real-puzzle.mp4",
-      "poster": "assets/real-puzzle.jpg",
+      "src": "assets/real-puzzle-clean.mp4",
+      "poster": "assets/real-puzzle-clean.jpg",
       "duration": 37,
       "recording": "Phycoder × Franka",
       "playback": "1.2× source playback",
       "source_start_seconds": 73,
-      "bytes": 3268305
-    },
-    {
-      "id": "real-painting",
-      "category": "real",
-      "title": "Painting a spring landscape",
-      "description": "Mix pigments, draw the landscape and respond to new visual instructions.",
-      "src": "assets/real-painting.mp4",
-      "poster": "assets/real-painting.jpg",
-      "duration": 60,
-      "recording": "Phycoder × Franka",
-      "playback": "Variable source playback speed, shown in the recording",
-      "source_start_seconds": 30,
-      "bytes": 7284199
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 1336,
+        "height": 1080,
+        "source_width": 1920,
+        "source_height": 1080
+      },
+      "bytes": 4361828,
+      "width": 1002,
+      "height": 810
     }
   ],
   "sim": [
