@@ -1,0 +1,201 @@
+{
+  "title": "Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use",
+  "date": "December 9, 2026",
+  "authors": [
+    {
+      "name": "Xvyuan Liu",
+      "affiliation": "1,*"
+    },
+    {
+      "name": "Honglin Zhang",
+      "affiliation": "1,*"
+    },
+    {
+      "name": "Zhiheng Zheng",
+      "affiliation": "1"
+    },
+    {
+      "name": "Zhaolu Wang",
+      "affiliation": "3"
+    },
+    {
+      "name": "Zhuohang Li",
+      "affiliation": "1"
+    },
+    {
+      "name": "Jingbo Xu",
+      "affiliation": "1"
+    },
+    {
+      "name": "Yuwei Du",
+      "affiliation": "1"
+    },
+    {
+      "name": "Jianjie Fang",
+      "affiliation": "1"
+    },
+    {
+      "name": "Xin Zhang",
+      "affiliation": "2"
+    },
+    {
+      "name": "Rongze Tang",
+      "affiliation": "3"
+    },
+    {
+      "name": "Wentao Jiang",
+      "affiliation": "4"
+    },
+    {
+      "name": "Zinuo Zhang",
+      "affiliation": "1"
+    },
+    {
+      "name": "Changxi Wen",
+      "affiliation": "1"
+    },
+    {
+      "name": "Xinchang Zhang",
+      "affiliation": "1"
+    },
+    {
+      "name": "Zekai Chen",
+      "affiliation": "1"
+    },
+    {
+      "name": "Lihong Wang",
+      "affiliation": "2"
+    },
+    {
+      "name": "Liangwei Qin",
+      "affiliation": "2"
+    },
+    {
+      "name": "Yiping Ma",
+      "affiliation": "2"
+    },
+    {
+      "name": "Shuohang Zhang",
+      "affiliation": "2"
+    },
+    {
+      "name": "Fengli Xu",
+      "affiliation": "1"
+    },
+    {
+      "name": "Wei Wu",
+      "affiliation": "2"
+    },
+    {
+      "name": "Chen Gao",
+      "affiliation": "1,\\textdagger"
+    },
+    {
+      "name": "Yong Li",
+      "affiliation": "1,\\textdagger"
+    }
+  ],
+  "affiliations": {
+    "1": "Tsinghua University",
+    "2": "Manifold AI",
+    "3": "Zhongguancun Academy",
+    "4": "Xi’an Jiaotong University"
+  },
+  "main": {
+    "backbone": "Qwen3.8-27B",
+    "tasks": 40,
+    "base_success": 8.1,
+    "success": 75.0,
+    "h100_hours": 3100,
+    "pear_hours": 33000,
+    "pear_success": 74.4,
+    "rounds": 2.89,
+    "pear_rounds": 19.7,
+    "overflow": 0,
+    "prompt_peak": 9400,
+    "prompt_budget": 14000
+  },
+  "suites": {
+    "names": [
+      "Spatial",
+      "Object",
+      "Goal",
+      "Long"
+    ],
+    "phycoder": [
+      87.5,
+      95,
+      70,
+      47.5
+    ],
+    "pear": [
+      85.8,
+      97,
+      61.4,
+      53.2
+    ]
+  },
+  "ood": {
+    "episodes": 1080,
+    "plus_episodes": 280,
+    "pro_episodes": 800,
+    "plus": 72.5,
+    "pear_plus": 62.2,
+    "pro": 62.4,
+    "pear_pro": 62.1,
+    "names": [
+      "Initial state",
+      "Sensor noise",
+      "Background",
+      "Object layout",
+      "Illumination",
+      "Camera",
+      "Language"
+    ],
+    "phycoder": [
+      80,
+      80,
+      77.5,
+      70,
+      70,
+      65,
+      65
+    ],
+    "pear": [
+      37.9,
+      60,
+      70.8,
+      65.4,
+      69.8,
+      67.5,
+      68.4
+    ]
+  },
+  "thinking": {
+    "one_round": 801,
+    "recovery": 1890,
+    "multi_round": 11600,
+    "span": 14.5
+  },
+  "mechanisms": {
+    "raw_thought": 86.6,
+    "raw_action": 13.4,
+    "balanced_action": 50,
+    "learner_throughput": 2.17,
+    "long_admission_before": 43.6,
+    "long_admission_after": 68.7,
+    "noise_before": 2.16,
+    "noise_after": 0.44
+  },
+  "warm_start": {
+    "separate_experiment": true,
+    "online_updates": 30,
+    "standard_libero": 81.35,
+    "pro": 72.34,
+    "general_before": 80.84,
+    "general_after": 81.12,
+    "two_arm_before": 15,
+    "two_arm_after": 90,
+    "thought_span": 52.1
+  }
+}
