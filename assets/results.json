@@ -117,7 +117,16 @@
     "pear_rounds": 19.7,
     "overflow": 0,
     "prompt_peak": 9400,
-    "prompt_budget": 14000
+    "prompt_budget": 14000,
+    "compute_accounting": {
+      "unit": "H100 SXM equivalent GPU-hours, normalized by dense BF16 peak throughput",
+      "a800_to_h100_factor": "312 / 989.4",
+      "pear_checkpoint": "step 225",
+      "pear_checkpoint_cost": "50000 * 225 / 340",
+      "ratio_scope": "Accounting comparison against the published pre-MTP run; PEAR checkpoint cost assumes uniform cost per update."
+    },
+    "rounds_scope": "Phycoder: successful held-out evaluation episodes.",
+    "pear_rounds_scope": "PEAR: mean training episodes across LIBERO and RoboDojo, including both outcomes."
   },
   "suites": {
     "names": [
@@ -193,13 +202,14 @@
   },
   "warm_start": {
     "separate_experiment": true,
-    "online_updates": 30,
     "standard_libero": 81.35,
     "pro": 72.34,
     "general_before": 80.84,
     "general_after": 81.12,
     "two_arm_before": 15,
     "two_arm_after": 90,
-    "thought_span": 52.1
+    "thought_span": 52.1,
+    "initialization": "Already trained Phycoder manipulation checkpoint; a separate continued-training study.",
+    "general_metric": "Unweighted mean across nine general reasoning, coding and vision benchmarks."
   }
 }
