@@ -215,8 +215,8 @@
     "two_arm_ratio": 6.0
   },
   "contribution_notes": {
-    "*": "Equal first authorship; order decided by coin flip.",
-    "‡": "Equal second authorship.",
+    "*": "Equal contribution; order decided by coin flip.",
+    "‡": "Equal contribution.",
     "†": "Corresponding authors."
   }
 }
