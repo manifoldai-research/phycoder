@@ -75,266 +75,105 @@
       "id": "sim-clear-plate",
       "title": "Clear the plate",
       "description": "A multi-round tabletop cleanup, viewed through external and wrist cameras.",
-      "src": "assets/sim-clear-plate.mp4",
-      "poster": "assets/sim-clear-plate.jpg",
-      "duration": 22,
-      "recording": "RoboLab / recorded observation replay",
-      "playback": "Sampled observation pairs held for 2 seconds each; not continuous footage or elapsed execution time.",
+      "src": "assets/sim-clear-plate-continuous.mp4",
+      "poster": "assets/sim-clear-plate-continuous.jpg",
+      "duration": 73.9,
+      "recording": "RoboLab / continuous recorded-state replay",
+      "playback": "2× simulated motion; one rendered frame per stored state, played at 30 fps. Policy inference delays are not included.",
       "task": "CookingClearPlateTask",
       "checkpoint": "iter0261 evaluation archive",
-      "provenance": "RoboLab evaluation · episode 4 · 13 interaction rounds · stored outcome: success. External and wrist observations sampled around recorded actions. A separate evaluation from the main LIBERO learning curve.",
-      "observations": [
-        {
-          "time": 0,
-          "label": "Initial observation",
-          "source_sha256": "49cc731218ed10e69565f7004f184e843992a10ec1a687941bd952fdc9b4848e"
-        },
-        {
-          "time": 2,
-          "label": "Round 8 / before action",
-          "source_sha256": "49cc731218ed10e69565f7004f184e843992a10ec1a687941bd952fdc9b4848e"
-        },
-        {
-          "time": 4,
-          "label": "Round 8 / after action",
-          "source_sha256": "49cc731218ed10e69565f7004f184e843992a10ec1a687941bd952fdc9b4848e"
-        },
-        {
-          "time": 6,
-          "label": "Round 9 / before action",
-          "source_sha256": "49cc731218ed10e69565f7004f184e843992a10ec1a687941bd952fdc9b4848e"
-        },
-        {
-          "time": 8,
-          "label": "Round 9 / after action",
-          "source_sha256": "49cc731218ed10e69565f7004f184e843992a10ec1a687941bd952fdc9b4848e"
-        },
-        {
-          "time": 10,
-          "label": "Round 10 / before action",
-          "source_sha256": "49cc731218ed10e69565f7004f184e843992a10ec1a687941bd952fdc9b4848e"
-        },
-        {
-          "time": 12,
-          "label": "Round 10 / after action",
-          "source_sha256": "49cc731218ed10e69565f7004f184e843992a10ec1a687941bd952fdc9b4848e"
-        },
-        {
-          "time": 14,
-          "label": "Round 11 / before action",
-          "source_sha256": "49cc731218ed10e69565f7004f184e843992a10ec1a687941bd952fdc9b4848e"
-        },
-        {
-          "time": 16,
-          "label": "Round 11 / after action",
-          "source_sha256": "49cc731218ed10e69565f7004f184e843992a10ec1a687941bd952fdc9b4848e"
-        },
-        {
-          "time": 18,
-          "label": "Round 12 / before action",
-          "source_sha256": "49cc731218ed10e69565f7004f184e843992a10ec1a687941bd952fdc9b4848e"
-        },
-        {
-          "time": 20,
-          "label": "Round 12 / after action",
-          "source_sha256": "49cc731218ed10e69565f7004f184e843992a10ec1a687941bd952fdc9b4848e"
-        }
-      ],
+      "provenance": "RoboLab iter0261 evaluation · episode 4 · 13 interaction rounds · stored outcome: success. Every saved robot/object state is restored in the recorded scene configuration and rendered through external and wrist cameras.",
       "episode": 4,
       "rounds": 13,
       "recorded_success": true,
       "source_record_sha256": "698cc6818425fa8896c486a6ebf8a3ba4a3d8dd35bd56bb626ea58ccf7eb47b5",
-      "bytes": 1030984
+      "bytes": 10337823,
+      "frames": 2217,
+      "fps": 30,
+      "source_state_fps": 15,
+      "speed": 2,
+      "width": 1280,
+      "height": 720,
+      "source_hdf5_sha256": "5bb4391706a930d4f4a62d21941a1d2c8c5ed8134a6e70bbed85fe68ee1ed30d",
+      "sha256": "8b453a522d53c63af99dd9f9dc3f31aa06ee593d3a7f4a35c4e7d7a35063e05a"
     },
     {
       "id": "sim-green-spoons",
       "title": "Green spoons into the pot",
       "description": "Select and relocate utensils in a cluttered kitchen scene.",
-      "src": "assets/sim-green-spoons.mp4",
-      "poster": "assets/sim-green-spoons.jpg",
-      "duration": 22,
-      "recording": "RoboLab / recorded observation replay",
-      "playback": "Sampled observation pairs held for 2 seconds each; not continuous footage or elapsed execution time.",
+      "src": "assets/sim-green-spoons-continuous.mp4",
+      "poster": "assets/sim-green-spoons-continuous.jpg",
+      "duration": 68.667,
+      "recording": "RoboLab / continuous recorded-state replay",
+      "playback": "2× simulated motion; one rendered frame per stored state, played at 30 fps. Policy inference delays are not included.",
       "task": "GreenSpoonsInPotTask",
       "checkpoint": "iter0261 evaluation archive",
-      "provenance": "RoboLab evaluation · episode 4 · 11 interaction rounds · stored outcome: success. External and wrist observations sampled around recorded actions. A separate evaluation from the main LIBERO learning curve.",
-      "observations": [
-        {
-          "time": 0,
-          "label": "Initial observation",
-          "source_sha256": "22337aea34637ec287c3a9e4c0683bb2aa0a9f54a99a9bc648d2d24d87766ebf"
-        },
-        {
-          "time": 2,
-          "label": "Round 3 / before action",
-          "source_sha256": "22337aea34637ec287c3a9e4c0683bb2aa0a9f54a99a9bc648d2d24d87766ebf"
-        },
-        {
-          "time": 4,
-          "label": "Round 3 / after action",
-          "source_sha256": "22337aea34637ec287c3a9e4c0683bb2aa0a9f54a99a9bc648d2d24d87766ebf"
-        },
-        {
-          "time": 6,
-          "label": "Round 4 / before action",
-          "source_sha256": "22337aea34637ec287c3a9e4c0683bb2aa0a9f54a99a9bc648d2d24d87766ebf"
-        },
-        {
-          "time": 8,
-          "label": "Round 4 / after action",
-          "source_sha256": "22337aea34637ec287c3a9e4c0683bb2aa0a9f54a99a9bc648d2d24d87766ebf"
-        },
-        {
-          "time": 10,
-          "label": "Round 7 / before action",
-          "source_sha256": "22337aea34637ec287c3a9e4c0683bb2aa0a9f54a99a9bc648d2d24d87766ebf"
-        },
-        {
-          "time": 12,
-          "label": "Round 7 / after action",
-          "source_sha256": "22337aea34637ec287c3a9e4c0683bb2aa0a9f54a99a9bc648d2d24d87766ebf"
-        },
-        {
-          "time": 14,
-          "label": "Round 10 / before action",
-          "source_sha256": "22337aea34637ec287c3a9e4c0683bb2aa0a9f54a99a9bc648d2d24d87766ebf"
-        },
-        {
-          "time": 16,
-          "label": "Round 10 / after action",
-          "source_sha256": "22337aea34637ec287c3a9e4c0683bb2aa0a9f54a99a9bc648d2d24d87766ebf"
-        },
-        {
-          "time": 18,
-          "label": "Round 11 / before action",
-          "source_sha256": "22337aea34637ec287c3a9e4c0683bb2aa0a9f54a99a9bc648d2d24d87766ebf"
-        },
-        {
-          "time": 20,
-          "label": "Round 11 / after action",
-          "source_sha256": "22337aea34637ec287c3a9e4c0683bb2aa0a9f54a99a9bc648d2d24d87766ebf"
-        }
-      ],
+      "provenance": "RoboLab iter0261 evaluation · episode 4 · 11 interaction rounds · stored outcome: success. Every saved robot/object state is restored in the recorded scene configuration and rendered through external and wrist cameras.",
       "episode": 4,
       "rounds": 11,
       "recorded_success": true,
       "source_record_sha256": "5a8f86e271da02644bbdf039a52d121a0aec278e004c40282e97c0beb8f7ac60",
-      "bytes": 1133428
+      "bytes": 11513202,
+      "frames": 2060,
+      "fps": 30,
+      "source_state_fps": 15,
+      "speed": 2,
+      "width": 1280,
+      "height": 720,
+      "source_hdf5_sha256": "777c0328e61c23cc57343ba7be0c5dd477c928e2f6a3e68a59bc7b65564e21f1",
+      "sha256": "47a97791fa2d502baefb5744d71f3d837b48e8feffbf8a81f8776ce25dafc029"
     },
     {
       "id": "sim-cube-banana",
       "title": "Cube and banana",
       "description": "Coordinate a multi-object manipulation task with fresh visual observations.",
-      "src": "assets/sim-cube-banana.mp4",
-      "poster": "assets/sim-cube-banana.jpg",
-      "duration": 16,
-      "recording": "RoboLab / recorded observation replay",
-      "playback": "Sampled observation pairs held for 2 seconds each; not continuous footage or elapsed execution time.",
+      "src": "assets/sim-cube-banana-continuous.mp4",
+      "poster": "assets/sim-cube-banana-continuous.jpg",
+      "duration": 25.033,
+      "recording": "RoboLab / continuous recorded-state replay",
+      "playback": "2× simulated motion; one rendered frame per stored state, played at 30 fps. Policy inference delays are not included.",
       "task": "RubiksCubeAndBananaTask",
       "checkpoint": "iter0261 evaluation archive",
-      "provenance": "RoboLab evaluation · episode 0 · 5 interaction rounds · stored outcome: success. External and wrist observations sampled around recorded actions. A separate evaluation from the main LIBERO learning curve.",
-      "observations": [
-        {
-          "time": 0,
-          "label": "Initial observation",
-          "source_sha256": "8ef1e1bff6404f1cbbe11e465e20e5053fd76fdb526efa7c00a8e5cacfd7c255"
-        },
-        {
-          "time": 2,
-          "label": "Round 2 / before action",
-          "source_sha256": "8ef1e1bff6404f1cbbe11e465e20e5053fd76fdb526efa7c00a8e5cacfd7c255"
-        },
-        {
-          "time": 4,
-          "label": "Round 2 / after action",
-          "source_sha256": "8ef1e1bff6404f1cbbe11e465e20e5053fd76fdb526efa7c00a8e5cacfd7c255"
-        },
-        {
-          "time": 6,
-          "label": "Round 2 / before action",
-          "source_sha256": "8ef1e1bff6404f1cbbe11e465e20e5053fd76fdb526efa7c00a8e5cacfd7c255"
-        },
-        {
-          "time": 8,
-          "label": "Round 2 / after action",
-          "source_sha256": "8ef1e1bff6404f1cbbe11e465e20e5053fd76fdb526efa7c00a8e5cacfd7c255"
-        },
-        {
-          "time": 10,
-          "label": "Round 3 / after action",
-          "source_sha256": "8ef1e1bff6404f1cbbe11e465e20e5053fd76fdb526efa7c00a8e5cacfd7c255"
-        },
-        {
-          "time": 12,
-          "label": "Round 5 / before action",
-          "source_sha256": "8ef1e1bff6404f1cbbe11e465e20e5053fd76fdb526efa7c00a8e5cacfd7c255"
-        },
-        {
-          "time": 14,
-          "label": "Round 5 / after action",
-          "source_sha256": "8ef1e1bff6404f1cbbe11e465e20e5053fd76fdb526efa7c00a8e5cacfd7c255"
-        }
-      ],
+      "provenance": "RoboLab iter0261 evaluation · episode 0 · 5 interaction rounds · stored outcome: success. Every saved robot/object state is restored in the recorded scene configuration and rendered through external and wrist cameras.",
       "episode": 0,
       "rounds": 5,
       "recorded_success": true,
       "source_record_sha256": "6e7c33d3c2293f388af10cbb6b911e3170193562eeebaa7d23c4efda8ee04f7d",
-      "bytes": 715889
+      "bytes": 3863835,
+      "frames": 751,
+      "fps": 30,
+      "source_state_fps": 15,
+      "speed": 2,
+      "width": 1280,
+      "height": 720,
+      "source_hdf5_sha256": "697a1a3f1a07c928796cefb808f0815bd053ddefc16c0f92e739d5ac8006e388",
+      "sha256": "c7d2a116c3d6cebcf66f61792c5526ac1fb8e4ed2d51433513a9042e67a20950"
     },
     {
       "id": "sim-pack-cans",
       "title": "Pack two cans",
       "description": "Reobserve and adjust while arranging two cans.",
-      "src": "assets/sim-pack-cans.mp4",
-      "poster": "assets/sim-pack-cans.jpg",
-      "duration": 14,
-      "recording": "RoboLab / recorded observation replay",
-      "playback": "Sampled observation pairs held for 2 seconds each; not continuous footage or elapsed execution time.",
+      "src": "assets/sim-pack-cans-continuous.mp4",
+      "poster": "assets/sim-pack-cans-continuous.jpg",
+      "duration": 49.6,
+      "recording": "RoboLab / continuous recorded-state replay",
+      "playback": "2× simulated motion; one rendered frame per stored state, played at 30 fps. Policy inference delays are not included.",
       "task": "FoodPacking2CansTask",
       "checkpoint": "iter0261 evaluation archive",
-      "provenance": "RoboLab evaluation · episode 3 · 8 interaction rounds · stored outcome: success. External and wrist observations sampled around recorded actions. A separate evaluation from the main LIBERO learning curve.",
-      "observations": [
-        {
-          "time": 0,
-          "label": "Initial observation",
-          "source_sha256": "f247996a5266cc2be2989e8b357bd71c58af065a656001246616f3a5b8380485"
-        },
-        {
-          "time": 2,
-          "label": "Round 6 / before action",
-          "source_sha256": "f247996a5266cc2be2989e8b357bd71c58af065a656001246616f3a5b8380485"
-        },
-        {
-          "time": 4,
-          "label": "Round 6 / after action",
-          "source_sha256": "f247996a5266cc2be2989e8b357bd71c58af065a656001246616f3a5b8380485"
-        },
-        {
-          "time": 6,
-          "label": "Round 8 / before action",
-          "source_sha256": "f247996a5266cc2be2989e8b357bd71c58af065a656001246616f3a5b8380485"
-        },
-        {
-          "time": 8,
-          "label": "Round 8 / after action",
-          "source_sha256": "f247996a5266cc2be2989e8b357bd71c58af065a656001246616f3a5b8380485"
-        },
-        {
-          "time": 10,
-          "label": "Round 8 / before action",
-          "source_sha256": "f247996a5266cc2be2989e8b357bd71c58af065a656001246616f3a5b8380485"
-        },
-        {
-          "time": 12,
-          "label": "Round 8 / after action",
-          "source_sha256": "f247996a5266cc2be2989e8b357bd71c58af065a656001246616f3a5b8380485"
-        }
-      ],
+      "provenance": "RoboLab iter0261 evaluation · episode 3 · 8 interaction rounds · stored outcome: success. Every saved robot/object state is restored in the recorded scene configuration and rendered through external and wrist cameras.",
       "episode": 3,
       "rounds": 8,
       "recorded_success": true,
       "source_record_sha256": "1703a60baf57dadd2aeff34e05f57775dd61705bef823dd781c8b3289b43ab90",
-      "bytes": 698162
+      "bytes": 8523270,
+      "frames": 1488,
+      "fps": 30,
+      "source_state_fps": 15,
+      "speed": 2,
+      "width": 1280,
+      "height": 720,
+      "source_hdf5_sha256": "d6930daf6a1a2f476d5b1e0a12b61080ae5bfb85aaf9c8cd4b07d1125027f71c",
+      "sha256": "96dc760a10167be3956b1ff7876311c01eb365d2464ef11a6202df1fd24caf3e"
     }
   ]
 }

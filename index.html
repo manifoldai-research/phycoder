@@ -134,8 +134,8 @@ tbody th{font-weight:600;color:var(--ink);white-space:nowrap;width:150px}
 .kv div{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:13px 15px}
 .kv dt{font:600 11.5px/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--gray)}
 .kv dd{margin:6px 0 0;font:750 20px/1.1 var(--sans);letter-spacing:-.02em;color:var(--ink)}
-.cite{max-width:var(--col);margin:24px auto 0;padding:16px 18px;background:var(--soft);border-radius:16px;font-size:15px;line-height:1.65;color:var(--text2)}
-.status{max-width:var(--col);margin:10px auto 0;font-size:14.5px;font-weight:600;color:var(--cj);min-height:20px}
+.cite{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;max-width:var(--col);margin:24px auto 0;padding:16px 18px;background:var(--soft);border-radius:16px;font-size:15px;line-height:1.65;color:var(--text2)}
+.cite code{font:14px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace}.status{max-width:var(--col);margin:10px auto 0;font-size:14.5px;font-weight:600;color:var(--cj);min-height:20px}
 footer{border-top:1px solid var(--rule);padding:32px 0 44px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:space-between;align-items:center;font-size:14.5px;color:var(--gray)}
 footer a{color:var(--text2);text-decoration:none;border-bottom:1px solid var(--rule)}
@@ -253,13 +253,13 @@ footer .fl{display:flex;flex-wrap:wrap;gap:12px 20px}
 
 <section class='sec' id='replays'>
 <div class='wrap'>
-<div class='hd'><p class='kicker'>RoboLab replays</p><h2>Four recorded observation replays.</h2></div>
-<p class='lede'>Selected RoboLab evaluation episodes, viewed through external and wrist cameras. Each recorded camera pair is held for 2 seconds; playback time is independent of execution time.</p>
+<div class='hd'><p class='kicker'>RoboLab replays</p><h2>Continuous simulator replays.</h2></div>
+<p class='lede'>Recorded robot and object states replayed frame by frame through external and wrist cameras. Shown at 2× simulated motion; policy inference delays are omitted.</p>
 <div class='grid2'>
-<figure class='vcard'><video controls playsinline preload='none' poster='assets/sim-clear-plate.jpg' aria-label='Paired external and wrist camera observations of the clear-the-plate task'><source src='assets/sim-clear-plate.mp4' type='video/mp4'></video><figcaption><b>Clear the plate</b><span class='d'>A multi-round tabletop cleanup, viewed through external and wrist cameras.</span><p class='meta'>iter0261 evaluation archive · episode 4 · 13 rounds</p></figcaption></figure>
-<figure class='vcard'><video controls playsinline preload='none' poster='assets/sim-green-spoons.jpg' aria-label='Paired camera observations of green spoons being placed into a pot'><source src='assets/sim-green-spoons.mp4' type='video/mp4'></video><figcaption><b>Green spoons into the pot</b><span class='d'>Select and relocate utensils in a cluttered kitchen scene.</span><p class='meta'>iter0261 evaluation archive · episode 4 · 11 rounds</p></figcaption></figure>
-<figure class='vcard'><video controls playsinline preload='none' poster='assets/sim-cube-banana.jpg' aria-label='Paired camera observations of a cube and a banana being manipulated'><source src='assets/sim-cube-banana.mp4' type='video/mp4'></video><figcaption><b>Cube and banana</b><span class='d'>Coordinate a multi-object manipulation task with fresh visual observations.</span><p class='meta'>iter0261 evaluation archive · episode 0 · 5 rounds</p></figcaption></figure>
-<figure class='vcard'><video controls playsinline preload='none' poster='assets/sim-pack-cans.jpg' aria-label='Paired camera observations of two cans being packed into a container'><source src='assets/sim-pack-cans.mp4' type='video/mp4'></video><figcaption><b>Pack two cans</b><span class='d'>Reobserve and adjust while arranging two cans.</span><p class='meta'>iter0261 evaluation archive · episode 3 · 8 rounds</p></figcaption></figure>
+<figure class='vcard'><video controls playsinline preload='none' poster='assets/sim-clear-plate-continuous.jpg' aria-label='Continuous external and wrist camera replay of the clear-the-plate task'><source src='assets/sim-clear-plate-continuous.mp4' type='video/mp4'></video><figcaption><b>Clear the plate</b><span class='d'>A multi-round tabletop cleanup, viewed through external and wrist cameras.</span><p class='meta'>2× simulated motion · 2,217 recorded states · 13 interaction rounds</p></figcaption></figure>
+<figure class='vcard'><video controls playsinline preload='none' poster='assets/sim-green-spoons-continuous.jpg' aria-label='Continuous external and wrist camera replay of green spoons being placed into a pot'><source src='assets/sim-green-spoons-continuous.mp4' type='video/mp4'></video><figcaption><b>Green spoons into the pot</b><span class='d'>Select and relocate utensils in a cluttered kitchen scene.</span><p class='meta'>2× simulated motion · 2,060 recorded states · 11 interaction rounds</p></figcaption></figure>
+<figure class='vcard'><video controls playsinline preload='none' poster='assets/sim-cube-banana-continuous.jpg' aria-label='Continuous external and wrist camera replay of a cube and a banana being manipulated'><source src='assets/sim-cube-banana-continuous.mp4' type='video/mp4'></video><figcaption><b>Cube and banana</b><span class='d'>Coordinate a multi-object manipulation task with fresh visual observations.</span><p class='meta'>2× simulated motion · 751 recorded states · 5 interaction rounds</p></figcaption></figure>
+<figure class='vcard'><video controls playsinline preload='none' poster='assets/sim-pack-cans-continuous.jpg' aria-label='Continuous external and wrist camera replay of two cans being packed into a container'><source src='assets/sim-pack-cans-continuous.mp4' type='video/mp4'></video><figcaption><b>Pack two cans</b><span class='d'>Reobserve and adjust while arranging two cans.</span><p class='meta'>2× simulated motion · 1,488 recorded states · 8 interaction rounds</p></figcaption></figure>
 </div>
 </div>
 </section>
@@ -276,8 +276,36 @@ footer .fl{display:flex;flex-wrap:wrap;gap:12px 20px}
 <div class='wrap'>
 <div class='hd'><p class='kicker'>Paper</p><h2>Read the paper, cite the work.</h2></div>
 <p class='lede'><b>Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use.</b> Working paper, December 2026.</p>
-<div class='cta'><a class='btn dark' href='assets/phycoder-paper.pdf'>Download PDF <span aria-hidden='true'>↓</span></a><button class='btn' id='copy' type='button'>Copy citation</button></div>
-<p class='cite' id='cite'>Xvyuan Liu, Honglin Zhang, Zhiheng Zheng, Zhaolu Wang, Zhuohang Li, Jingbo Xu, Yuwei Du, Jianjie Fang, Xin Zhang, Rongze Tang, Wentao Jiang, Zinuo Zhang, Changxi Wen, Xinchang Zhang, Zekai Chen, Lihong Wang, Liangwei Qin, Yiping Ma, Shuohang Zhang, Fengli Xu, Wei Wu, Chen Gao, and Yong Li. Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use. Working paper, December 2026.</p>
+<div class='cta'><a class='btn dark' href='assets/phycoder-paper.pdf'>Download PDF <span aria-hidden='true'>↓</span></a><button class='btn' id='copy' type='button'>Copy BibTeX</button><a class='btn' href='assets/phycoder.bib' download>Download .bib</a></div>
+<pre class='cite'><code id='cite'>@misc{liu2026phycoder,
+  title = {{Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use}},
+  author = {Liu, Xvyuan and
+            Zhang, Honglin and
+            Zheng, Zhiheng and
+            Wang, Zhaolu and
+            Li, Zhuohang and
+            Xu, Jingbo and
+            Du, Yuwei and
+            Fang, Jianjie and
+            Zhang, Xin and
+            Tang, Rongze and
+            Jiang, Wentao and
+            Zhang, Zinuo and
+            Wen, Changxi and
+            Zhang, Xinchang and
+            Chen, Zekai and
+            Wang, Lihong and
+            Qin, Liangwei and
+            Ma, Yiping and
+            Zhang, Shuohang and
+            Xu, Fengli and
+            Wu, Wei and
+            Gao, Chen and
+            Li, Yong},
+  year = {2026},
+  note = {Working paper},
+  url = {https://manifoldai-research.github.io/phycoder/}
+}</code></pre>
 <p class='status' id='copystat' role='status' aria-live='polite'></p>
 </div>
 </section>
@@ -296,7 +324,7 @@ vids.forEach(function(v){v.addEventListener('play',function(){vids.forEach(funct
 var copy=document.getElementById('copy'),cite=document.getElementById('cite'),stat=document.getElementById('copystat');
 if(copy&&cite){copy.addEventListener('click',function(){
 var t=cite.textContent.trim();
-function done(){if(stat)stat.textContent='Citation copied to the clipboard.';setTimeout(function(){if(stat)stat.textContent=''},4000)}
+function done(){if(stat)stat.textContent='BibTeX copied to the clipboard.';setTimeout(function(){if(stat)stat.textContent=''},4000)}
 function manual(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){ok=false}ta.remove();if(ok){done()}else if(stat){stat.textContent='Copy blocked — select the citation text manually.'}}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,manual)}else{manual()}
 })}
