@@ -157,28 +157,19 @@
       "Initial state",
       "Sensor noise",
       "Background",
-      "Object layout",
-      "Illumination",
-      "Camera",
-      "Language"
+      "Object layout"
     ],
     "phycoder": [
       80,
       80,
       77.5,
-      70,
-      70,
-      65,
-      65
+      70
     ],
     "pear": [
       37.9,
       60,
       70.8,
-      65.4,
-      69.8,
-      67.5,
-      68.4
+      65.4
     ]
   },
   "thinking": {
