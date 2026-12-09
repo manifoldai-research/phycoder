@@ -62,7 +62,7 @@
   $$('[data-benchmark]').forEach(b=>b.addEventListener('click',()=>{select('[data-benchmark]',b);benchmark(b.dataset.benchmark);}));
   const reasoning={one_round:[801,'SINGLE-ROUND SUCCESS','Median reasoning tokens for single-round successes.'],recovery:[1890,'SLIP RECOVERY','Median reasoning tokens per recovery turn.'],multi_round:[11600,'MULTI-ROUND EPISODE','Median cumulative reasoning tokens per multi-round episode.']};
   $$('[data-thinking]').forEach(b=>b.addEventListener('click',()=>{select('[data-thinking]',b);const [fallback,label,note]=reasoning[b.dataset.thinking];const value=data?.thinking?.[b.dataset.thinking]??fallback;$('#thinking-value').textContent=value.toLocaleString('en-US');$('#thinking-label').textContent=label;$('#thinking-note').textContent=note;$('#thinking-fill').style.width=(value/11600*100)+'%';}));
-  fetch('assets/results.json').then(r=>{if(!r.ok)throw new Error('Data unavailable');return r.json();}).then(d=>{data=d;benchmark('suites');chart($('#ood-chart'),d.ood.names,d.ood.phycoder,d.ood.pear);}).catch(()=>{});
+  fetch('assets/results.json').then(r=>{if(!r.ok)throw new Error('Data unavailable');return r.json();}).then(d=>{data=d;benchmark($('[data-benchmark].is-active')?.dataset.benchmark||'suites');chart($('#ood-chart'),d.ood.names,d.ood.phycoder,d.ood.pear);}).catch(()=>{});
   let queued=false;
   function progress(){queued=false;const max=document.documentElement.scrollHeight-innerHeight;$('#scroll-progress').style.transform=`scaleX(${max>0?scrollY/max:0})`;}
   addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(progress);}},{passive:true});addEventListener('resize',progress);progress();
