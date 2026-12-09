@@ -362,3 +362,12 @@ html{scroll-behavior:auto}
 /* Keep outer gutters when chapter and hero spacing override shorthand padding. */
 .section-shell.hero,.section-shell.chapter,.section-shell.site-footer{padding-inline:24px}
 @media(max-width:600px){.section-shell.hero,.section-shell.chapter,.section-shell.site-footer{padding-inline:18px}}
+
+/* Bind the editorial layout to the live controls and keep paused sections visible. */
+.brand{font-family:var(--sans);font-size:23px;font-weight:600;letter-spacing:-.06em}
+.chapter-heading + .loop-panel,.chapter-heading + .results-layout,.chapter-heading + .spark-stage,.chapter-heading + .thinking-demo{margin-top:48px}
+.loop-controls{grid-template-columns:repeat(4,minmax(0,1fr)) auto}
+#loop-play{margin:12px}
+html.motion-paused *,html.page-hidden *{transition-duration:0s!important}
+html.motion-paused .reveal,html.page-hidden .reveal{animation:none!important;opacity:1!important;transform:none!important}
+@media(max-width:600px){.brand{font-size:20px}.loop-controls{grid-template-columns:1fr 1fr}#loop-play{grid-column:1/-1}#action-weight strong{font-size:14px}.chapter-heading + .loop-panel,.chapter-heading + .results-layout,.chapter-heading + .spark-stage,.chapter-heading + .thinking-demo{margin-top:32px}}
