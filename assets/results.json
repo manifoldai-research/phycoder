@@ -64,7 +64,7 @@
     },
     {
       "name": "Lihong Wang",
-      "affiliation": "2"
+      "affiliation": "3"
     },
     {
       "name": "Liangwei Qin",
@@ -79,20 +79,24 @@
       "affiliation": "2"
     },
     {
+      "name": "Haisheng Su",
+      "affiliation": "2"
+    },
+    {
       "name": "Fengli Xu",
       "affiliation": "1"
+    },
+    {
+      "name": "Chen Gao",
+      "affiliation": "1,†"
     },
     {
       "name": "Wei Wu",
       "affiliation": "2"
     },
     {
-      "name": "Chen Gao",
-      "affiliation": "1,\\textdagger"
-    },
-    {
       "name": "Yong Li",
-      "affiliation": "1,\\textdagger"
+      "affiliation": "1,†"
     }
   ],
   "affiliations": {
