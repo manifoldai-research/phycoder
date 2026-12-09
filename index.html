@@ -784,7 +784,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   /* ---------- formatting ---------- */
   function fmt(n,d){
     if(n==null||isNaN(n)) return '—';
-    var s = Number(n).toFixed(d==null?0:d);
+    var places=d==null?0:d, scale=Math.pow(10,places);
+    var s = (Math.round((Number(n)+Number.EPSILON)*scale)/scale).toFixed(places);
     var p = s.split('.');
     p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
     return p.join('.');
@@ -1137,7 +1138,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     if(roI) roI.innerHTML = (p.iteration!=null?p.iteration:'—')+' <em>iter</em>';
     if(roH) roH.textContent = fmt(p.h100_hours, p.h100_hours<100?2:1);
     if(roS) roS.innerHTML = v.toFixed(1)+'<em>%</em>';
-    if(roR) roR.innerHTML = (p.rounds_per_success!=null?p.rounds_per_success.toFixed(2):'—');
+    if(roR) roR.innerHTML = (p.rounds_per_success!=null?fmt(p.rounds_per_success,2):'—');
     host.setAttribute('aria-valuenow', String(CH.idx));
     host.setAttribute('aria-valuetext','Iteration '+(p.iteration!=null?p.iteration:'unknown')+', '+
       fmt(p.h100_hours,0)+' normalized H100 hours, success '+v.toFixed(1)+' percent');
