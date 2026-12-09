@@ -1,0 +1,445 @@
+{
+  "points": [
+    {
+      "iteration": 0,
+      "h100_hours": 0.0,
+      "success": 8.125,
+      "rounds_per_success": 7.077,
+      "suite_success": {
+        "libero_10": 0.0,
+        "libero_goal": 10.0,
+        "libero_object": 7.5,
+        "libero_spatial": 15.0
+      }
+    },
+    {
+      "iteration": 3,
+      "h100_hours": 194.25,
+      "success": 10.312,
+      "rounds_per_success": 6.059,
+      "suite_success": {
+        "libero_10": 1.25,
+        "libero_goal": 17.5,
+        "libero_object": 0.0,
+        "libero_spatial": 22.5
+      }
+    },
+    {
+      "iteration": 6,
+      "h100_hours": 269.14,
+      "success": 17.813,
+      "rounds_per_success": 5.276,
+      "suite_success": {
+        "libero_10": 1.25,
+        "libero_goal": 27.5,
+        "libero_object": 10.0,
+        "libero_spatial": 32.5
+      }
+    },
+    {
+      "iteration": 9,
+      "h100_hours": 342.67,
+      "success": 25.0,
+      "rounds_per_success": 5.098,
+      "suite_success": {
+        "libero_10": 2.5,
+        "libero_goal": 42.5,
+        "libero_object": 15.0,
+        "libero_spatial": 40.0
+      }
+    },
+    {
+      "iteration": 12,
+      "h100_hours": 408.94,
+      "success": 26.25,
+      "rounds_per_success": 4.311,
+      "suite_success": {
+        "libero_10": 7.5,
+        "libero_goal": 32.5,
+        "libero_object": 22.5,
+        "libero_spatial": 42.5
+      }
+    },
+    {
+      "iteration": 15,
+      "h100_hours": 476.85,
+      "success": 29.375,
+      "rounds_per_success": 4.88,
+      "suite_success": {
+        "libero_10": 7.5,
+        "libero_goal": 35.0,
+        "libero_object": 22.5,
+        "libero_spatial": 52.5
+      }
+    },
+    {
+      "iteration": 18,
+      "h100_hours": 547.44,
+      "success": 34.687,
+      "rounds_per_success": 4.305,
+      "suite_success": {
+        "libero_10": 8.75,
+        "libero_goal": 40.0,
+        "libero_object": 37.5,
+        "libero_spatial": 52.5
+      }
+    },
+    {
+      "iteration": 21,
+      "h100_hours": 618.19,
+      "success": 36.562,
+      "rounds_per_success": 4.672,
+      "suite_success": {
+        "libero_10": 13.75,
+        "libero_goal": 40.0,
+        "libero_object": 30.0,
+        "libero_spatial": 62.5
+      }
+    },
+    {
+      "iteration": 24,
+      "h100_hours": 689.75,
+      "success": 44.062,
+      "rounds_per_success": 3.8,
+      "suite_success": {
+        "libero_10": 11.25,
+        "libero_goal": 45.0,
+        "libero_object": 60.0,
+        "libero_spatial": 60.0
+      }
+    },
+    {
+      "iteration": 27,
+      "h100_hours": 762.95,
+      "success": 43.75,
+      "rounds_per_success": 3.64,
+      "suite_success": {
+        "libero_10": 12.5,
+        "libero_goal": 50.0,
+        "libero_object": 55.0,
+        "libero_spatial": 57.5
+      }
+    },
+    {
+      "iteration": 30,
+      "h100_hours": 840.97,
+      "success": 47.813,
+      "rounds_per_success": 3.415,
+      "suite_success": {
+        "libero_10": 13.75,
+        "libero_goal": 45.0,
+        "libero_object": 57.5,
+        "libero_spatial": 75.0
+      }
+    },
+    {
+      "iteration": 33,
+      "h100_hours": 920.36,
+      "success": 47.5,
+      "rounds_per_success": 3.619,
+      "suite_success": {
+        "libero_10": 20.0,
+        "libero_goal": 45.0,
+        "libero_object": 55.0,
+        "libero_spatial": 70.0
+      }
+    },
+    {
+      "iteration": 36,
+      "h100_hours": 999.51,
+      "success": 50.938,
+      "rounds_per_success": 3.494,
+      "suite_success": {
+        "libero_10": 18.75,
+        "libero_goal": 42.5,
+        "libero_object": 72.5,
+        "libero_spatial": 70.0
+      }
+    },
+    {
+      "iteration": 39,
+      "h100_hours": 1088.33,
+      "success": 54.375,
+      "rounds_per_success": 3.495,
+      "suite_success": {
+        "libero_10": 20.0,
+        "libero_goal": 50.0,
+        "libero_object": 60.0,
+        "libero_spatial": 87.5
+      }
+    },
+    {
+      "iteration": 42,
+      "h100_hours": 1180.99,
+      "success": 51.562,
+      "rounds_per_success": 3.356,
+      "suite_success": {
+        "libero_10": 11.25,
+        "libero_goal": 42.5,
+        "libero_object": 80.0,
+        "libero_spatial": 72.5
+      }
+    },
+    {
+      "iteration": 45,
+      "h100_hours": 1266.9,
+      "success": 59.062,
+      "rounds_per_success": 3.598,
+      "suite_success": {
+        "libero_10": 31.25,
+        "libero_goal": 52.5,
+        "libero_object": 70.0,
+        "libero_spatial": 82.5
+      }
+    },
+    {
+      "iteration": 48,
+      "h100_hours": 1351.93,
+      "success": 60.625,
+      "rounds_per_success": 3.389,
+      "suite_success": {
+        "libero_10": 27.5,
+        "libero_goal": 55.0,
+        "libero_object": 82.5,
+        "libero_spatial": 77.5
+      }
+    },
+    {
+      "iteration": 51,
+      "h100_hours": 1435.02,
+      "success": 62.187,
+      "rounds_per_success": 2.708,
+      "suite_success": {
+        "libero_10": 33.75,
+        "libero_goal": 52.5,
+        "libero_object": 90.0,
+        "libero_spatial": 72.5
+      }
+    },
+    {
+      "iteration": 54,
+      "h100_hours": 1530.38,
+      "success": 65.938,
+      "rounds_per_success": 2.641,
+      "suite_success": {
+        "libero_10": 28.75,
+        "libero_goal": 52.5,
+        "libero_object": 92.5,
+        "libero_spatial": 90.0
+      }
+    },
+    {
+      "iteration": 57,
+      "h100_hours": 1617.72,
+      "success": 65.625,
+      "rounds_per_success": 3.06,
+      "suite_success": {
+        "libero_10": 30.0,
+        "libero_goal": 55.0,
+        "libero_object": 92.5,
+        "libero_spatial": 85.0
+      }
+    },
+    {
+      "iteration": 60,
+      "h100_hours": 1708.71,
+      "success": 65.625,
+      "rounds_per_success": 2.932,
+      "suite_success": {
+        "libero_10": 30.0,
+        "libero_goal": 60.0,
+        "libero_object": 87.5,
+        "libero_spatial": 85.0
+      }
+    },
+    {
+      "iteration": 63,
+      "h100_hours": 1800.73,
+      "success": 65.0,
+      "rounds_per_success": 2.585,
+      "suite_success": {
+        "libero_10": 35.0,
+        "libero_goal": 60.0,
+        "libero_object": 92.5,
+        "libero_spatial": 72.5
+      }
+    },
+    {
+      "iteration": 66,
+      "h100_hours": 1889.69,
+      "success": 64.375,
+      "rounds_per_success": 2.862,
+      "suite_success": {
+        "libero_10": 32.5,
+        "libero_goal": 50.0,
+        "libero_object": 100.0,
+        "libero_spatial": 75.0
+      }
+    },
+    {
+      "iteration": 69,
+      "h100_hours": 2007.32,
+      "success": 69.688,
+      "rounds_per_success": 3.206,
+      "suite_success": {
+        "libero_10": 36.25,
+        "libero_goal": 67.5,
+        "libero_object": 95.0,
+        "libero_spatial": 80.0
+      }
+    },
+    {
+      "iteration": 72,
+      "h100_hours": 2114.71,
+      "success": 69.063,
+      "rounds_per_success": 2.778,
+      "suite_success": {
+        "libero_10": 38.75,
+        "libero_goal": 62.5,
+        "libero_object": 92.5,
+        "libero_spatial": 82.5
+      }
+    },
+    {
+      "iteration": 75,
+      "h100_hours": 2224.84,
+      "success": 70.0,
+      "rounds_per_success": 2.822,
+      "suite_success": {
+        "libero_10": 42.5,
+        "libero_goal": 60.0,
+        "libero_object": 92.5,
+        "libero_spatial": 85.0
+      }
+    },
+    {
+      "iteration": 78,
+      "h100_hours": 2335.21,
+      "success": 71.875,
+      "rounds_per_success": 2.415,
+      "suite_success": {
+        "libero_10": 37.5,
+        "libero_goal": 65.0,
+        "libero_object": 97.5,
+        "libero_spatial": 87.5
+      }
+    },
+    {
+      "iteration": 81,
+      "h100_hours": 2451.2,
+      "success": 70.312,
+      "rounds_per_success": 2.898,
+      "suite_success": {
+        "libero_10": 38.75,
+        "libero_goal": 60.0,
+        "libero_object": 92.5,
+        "libero_spatial": 90.0
+      }
+    },
+    {
+      "iteration": 84,
+      "h100_hours": 2562.99,
+      "success": 72.188,
+      "rounds_per_success": 2.759,
+      "suite_success": {
+        "libero_10": 43.75,
+        "libero_goal": 67.5,
+        "libero_object": 92.5,
+        "libero_spatial": 85.0
+      }
+    },
+    {
+      "iteration": 87,
+      "h100_hours": 2683.84,
+      "success": 68.75,
+      "rounds_per_success": 2.82,
+      "suite_success": {
+        "libero_10": 45.0,
+        "libero_goal": 60.0,
+        "libero_object": 92.5,
+        "libero_spatial": 77.5
+      }
+    },
+    {
+      "iteration": 90,
+      "h100_hours": 2782.54,
+      "success": 72.5,
+      "rounds_per_success": 3.127,
+      "suite_success": {
+        "libero_10": 45.0,
+        "libero_goal": 67.5,
+        "libero_object": 92.5,
+        "libero_spatial": 85.0
+      }
+    },
+    {
+      "iteration": 93,
+      "h100_hours": 2877.5,
+      "success": 69.688,
+      "rounds_per_success": 2.885,
+      "suite_success": {
+        "libero_10": 48.75,
+        "libero_goal": 57.5,
+        "libero_object": 92.5,
+        "libero_spatial": 80.0
+      }
+    },
+    {
+      "iteration": 96,
+      "h100_hours": 2971.98,
+      "success": 73.438,
+      "rounds_per_success": 2.867,
+      "suite_success": {
+        "libero_10": 43.75,
+        "libero_goal": 72.5,
+        "libero_object": 95.0,
+        "libero_spatial": 82.5
+      }
+    },
+    {
+      "iteration": 99,
+      "h100_hours": 3069.91,
+      "success": 75.0,
+      "rounds_per_success": 2.885,
+      "suite_success": {
+        "libero_10": 47.5,
+        "libero_goal": 70.0,
+        "libero_object": 95.0,
+        "libero_spatial": 87.5
+      }
+    }
+  ],
+  "pear": [
+    {
+      "h100_hours": 0.0,
+      "success": 1.6,
+      "update": 0
+    },
+    {
+      "h100_hours": 21764.71,
+      "success": 64.0,
+      "update": 148
+    },
+    {
+      "h100_hours": 27058.82,
+      "success": 69.5,
+      "update": 184
+    },
+    {
+      "h100_hours": 33088.24,
+      "success": 74.4,
+      "update": 225
+    }
+  ],
+  "normalization": {
+    "source_gpu": "A800",
+    "target_gpu": "H100 SXM",
+    "dense_bf16_tflops": [
+      312,
+      989.4
+    ],
+    "formula": "A800 GPU-hours \u00d7 312 / 989.4",
+    "source": "https://resources.nvidia.com/en-us-hopper-architecture/nvidia-h100-tensor-c"
+  },
+  "notes": "Phycoder: measured fixed held-out, equal-suite macro evaluations through iteration 99. PEAR: published standard-evaluation milestones, with compute reconstructed as 50,000 H100-hours \u00d7 update / 340. Lines connect recorded points; evaluation protocols differ."
+}

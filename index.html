@@ -1,60 +1,1675 @@
 <!doctype html>
-<html lang="en" data-phase="0">
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phycoder — Think deeply. Act physically.</title>
-<meta name="description" content="A native robot-use agent trained through efficient reinforcement learning. 75.0% LIBERO success in 3.1k H100 GPU-hours. Meet Phycoder and the SPARK training framework.">
-<meta name="theme-color" content="#07080a"><meta property="og:type" content="website"><meta property="og:title" content="Phycoder — Think deeply. Act physically."><meta property="og:description" content="Physical coding, learned through pure reinforcement learning."><meta property="og:url" content="https://manifoldai-research.github.io/phycoder/">
-<link rel="canonical" href="https://manifoldai-research.github.io/phycoder/"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
-</head><body>
-<a class="skip-link" href="#main">Skip to content</a><div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-<header class="site-header"><a class="brand" href="#home" aria-label="Phycoder home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25V7h10a8 8 0 0 1 0 16h-5M12 12h5a3 3 0 0 1 0 6h-5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="25" cy="6" r="2" fill="currentColor"/></svg>phycoder<span class="brand-dot">.</span></a>
-<nav id="main-nav" aria-label="Main navigation"><a href="#loop">The agent</a><a href="#results">Results</a><a href="#spark">SPARK</a><a href="#robustness">Beyond the lab</a><a href="#paper">Paper</a></nav>
-<div class="header-actions"><button id="motion-toggle" class="icon-button" aria-pressed="false" aria-label="Pause animations"><span class="motion-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">Pause motion</span></button><button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span></button></div></header>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use</title>
+<meta name="description" content="Phycoder is a physical coding model trained from Qwen3.8-27B with SPARK, an efficient reinforcement-learning trainer: 75.0% LIBERO success from 8.1%, at about 3.1k H100-equivalent GPU-hours versus PEAR's 33k, with 6.8x fewer interaction rounds per success.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#f3f0e7; --paper-2:#e9e4d6; --paper-3:#e2dccb;
+  --ink:#111110; --ink-2:#4e4a41; --ink-3:#6c6659;
+  --line:rgba(17,17,16,.14); --line-2:rgba(17,17,16,.28);
+  --sig:#c9380f; --sig-2:#e05a22; --pine:#0c5646; --pear:#8b8474;
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --gut:clamp(16px,4vw,44px); --max:1280px; --nav:58px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 18px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--sig);color:#fff}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px;border-radius:3px}
+.wrap{width:min(var(--max),100% - var(--gut)*2);margin-inline:auto}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:0 0 6px 0}
+.skip:focus{left:0}
+/* nav */
+.progress{position:fixed;inset:0 0 auto;height:2px;z-index:70;background:transparent;pointer-events:none}
+.progress i{display:block;height:100%;width:0;background:var(--sig);transition:width .08s linear}
+.nav{position:fixed;inset:0 0 auto;z-index:65;background:rgba(243,240,231,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.nav.is-scrolled{border-bottom-color:var(--line)}
+.nav-in{width:min(var(--max),100% - var(--gut)*2);margin-inline:auto;height:var(--nav);display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto}
+.brand-mark{width:20px;height:20px;flex:none}
+.brand-name{font-family:var(--serif);font-size:23px;letter-spacing:-.02em;line-height:1}
+.brand-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper);background:var(--ink);padding:3px 6px;border-radius:3px;transform:translateY(-1px)}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);position:relative;padding:4px 0;transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--sig);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.nav-links a:hover,.nav-links a.is-active{color:var(--ink)}
+.nav-links a.is-active::after{transform:scaleX(1)}
+.nav-act{display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);transition:background .2s,color .2s,border-color .2s}
+.pill:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--sig);transition:background .2s}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pill[aria-pressed="true"] .dot{background:var(--paper)}
+.burger{display:none;width:36px;height:36px;border:1px solid var(--line-2);border-radius:6px;padding:9px 8px;flex-direction:column;justify-content:space-between}
+.burger span{display:block;height:1.6px;background:var(--ink);transition:transform .25s,opacity .2s}
+.burger[aria-expanded="true"] span:first-child{transform:translateY(4.2px) rotate(45deg)}
+.burger[aria-expanded="true"] span:last-child{transform:translateY(-4.2px) rotate(-45deg)}
+/* type */
+.kicker{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.kicker .rule{display:block;width:clamp(20px,6vw,54px);height:1px;background:var(--line-2)}
+.display{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:.9}
+.sec{padding-block:clamp(56px,8.5vw,124px);position:relative}
+.sec-head{display:grid;gap:clamp(12px,2vw,20px);margin-bottom:clamp(28px,4vw,52px)}
+.sec-title{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5.2vw,3.9rem);line-height:.98;letter-spacing:-.025em;max-width:16ch;text-wrap:balance}
+.sec-title em{font-style:italic;color:var(--sig)}
+.sec-lede{max-width:58ch;color:var(--ink-2);font-size:clamp(15px,1.35vw,17px);line-height:1.6}
+.sec-lede b{color:var(--ink);font-weight:600}
+/* hero */
+.hero{padding-top:calc(var(--nav) + clamp(28px,5vw,66px));overflow:hidden}
+.hero-copy{padding-bottom:clamp(24px,3.5vw,42px)}
+.hero-h1{margin-top:clamp(16px,2.4vw,26px);font-size:clamp(2.9rem,9.4vw,7.5rem)}
+.hero-h1 span{display:block}
+.hero-h1 .it{font-style:italic;color:var(--sig);letter-spacing:-.035em}
+.hero-h1 .plus{font-style:normal;color:var(--ink-3);font-size:.34em;vertical-align:.9em;letter-spacing:0;margin-left:.14em}
+.hero-sub{margin-top:clamp(18px,2.6vw,28px);max-width:44ch;font-size:clamp(15.5px,1.5vw,19px);line-height:1.5;color:var(--ink-2)}
+.hero-sub b{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,3vw,32px)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;font-size:13.5px;font-weight:500;letter-spacing:.01em;border:1px solid var(--ink);transition:transform .2s cubic-bezier(.2,.7,.2,1),background .2s,color .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:var(--ink);color:var(--paper)}
+.btn-solid:hover{background:var(--sig);border-color:var(--sig)}
+.btn-ghost{background:transparent;border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--ink);background:rgba(17,17,16,.04)}
+.btn-mini{padding:7px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;border:1px solid var(--line-2)}
+.btn-mini:hover{border-color:var(--ink);background:rgba(17,17,16,.05)}
+.hero-note{margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-3);max-width:62ch;line-height:1.7}
+.hero-note b{color:var(--sig);font-weight:500}
+.hero-media{position:relative;margin-top:clamp(20px,3vw,34px);background:#0d0d0c}
+.hero-media video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#0d0d0c}
+.hero-media .reel-chip{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:rgba(10,10,9,.62);color:#f3f0e7;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(6px);pointer-events:none}
+.reel-chip .rec{width:6px;height:6px;border-radius:50%;background:var(--sig-2);animation:blink 2.4s steps(1,end) infinite}
+@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.25}}
+.hero-media figcaption{background:var(--paper);padding:14px var(--gut)!important;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;padding:12px 0 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.hero-media figcaption b{color:var(--ink-2);font-weight:500}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);margin-top:clamp(30px,4vw,52px);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line)}
+.metric{padding:22px 16px 24px 0;border-right:1px solid var(--line)}
+.metric:last-child{border-right:0}
+.metric dt{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);line-height:1.5;min-height:3em}
+.metric dd{font-family:var(--serif);font-size:clamp(2rem,3.4vw,3rem);line-height:1;margin-top:10px;letter-spacing:-.03em}
+.metric dd .u{font-size:.5em;color:var(--ink-3);margin-left:1px}
+.metric dd small{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:0;color:var(--ink-3);margin-top:8px;line-height:1.45}
+.metric .hl{color:var(--sig)}
+/* segments */
+.seg{display:inline-flex;gap:2px;padding:3px;background:rgba(17,17,16,.06);border-radius:999px}
+.seg-btn{padding:8px 14px;border-radius:999px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);transition:background .2s,color .2s;white-space:nowrap}
+.seg-btn:hover{color:var(--ink)}
+.seg-btn.is-on{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(17,17,16,.12)}
+.seg-sep{width:1px;background:var(--line-2);margin:6px 4px}
+/* theater */
+.theater{display:grid;grid-template-columns:minmax(220px,290px) 1fr;gap:clamp(20px,3vw,40px);align-items:start}
+.theater-rail{position:sticky;top:calc(var(--nav) + 18px)}
+.tasklist{margin-top:18px;border-top:1px solid var(--line)}
+.tasklist li{border-bottom:1px solid var(--line)}
+.task-btn{display:flex;width:100%;align-items:baseline;gap:10px;padding:13px 4px;text-align:left;transition:color .2s,padding .25s}
+.task-btn .idx{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);letter-spacing:.08em;flex:none;width:1.9em}
+.task-btn .nm{font-size:14.5px;line-height:1.35;flex:1}
+.task-btn .du{font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+.task-btn:hover .nm{color:var(--sig)}
+.task-btn[aria-selected="true"]{color:var(--sig)}
+.task-btn[aria-selected="true"] .nm{font-weight:500}
+.task-btn[aria-selected="true"] .idx{color:var(--sig)}
+.task-btn[aria-selected="true"] .idx::before{content:"▸ "}
+.rail-note{margin-top:16px;font-family:var(--mono);font-size:10px;line-height:1.75;letter-spacing:.03em;color:var(--ink-3);word-break:break-word}
+.rail-note b{color:var(--ink-2);font-weight:500}
+.theater-stage{min-width:0}
+.stage-frame{position:relative;background:#0d0d0c;border-radius:4px;overflow:hidden}
+.stage-frame video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#0d0d0c}
+.stage-frame .fallback{color:#cfc9ba;font-size:13px;padding:24px}
+.stage-tag{position:absolute;top:12px;left:12px;padding:5px 10px;border-radius:999px;background:rgba(10,10,9,.68);color:#f3f0e7;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(6px);pointer-events:none}
+.stage-cap{margin-top:18px;display:grid;gap:10px}
+.stage-cap h3{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:400;letter-spacing:-.015em;line-height:1.15}
+.stage-cap p{color:var(--ink-2);font-size:14.5px;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--line-2);border-radius:4px;color:var(--ink-2);background:rgba(255,255,255,.35)}
+.chip.warn{border-color:var(--sig);color:var(--sig)}
+.chip.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.empty-note{padding:26px;border:1px dashed var(--line-2);border-radius:6px;color:var(--ink-2);font-size:14px;line-height:1.6;background:rgba(255,255,255,.3)}
+/* chart */
+.chart-shell{border:1px solid var(--line-2);border-radius:6px;background:rgba(255,255,255,.34);overflow:hidden}
+.chart-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.4)}
+.chart-bar .grow{margin-left:auto}
+.chart{padding:6px 2px 0;touch-action:pan-y}
+.chart svg{width:100%;height:auto;overflow:visible}
+.chart svg text{font-family:var(--mono);font-size:10px;letter-spacing:.06em;fill:var(--ink-3)}
+.chart svg .ax{stroke:var(--line-2);stroke-width:1}
+.chart svg .grid{stroke:var(--line);stroke-width:1}
+.chart svg .trace{fill:none;stroke:var(--sig);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.chart svg .dot{fill:var(--paper);stroke:var(--sig);stroke-width:1.5}
+.chart svg .pear-line{fill:none;stroke:var(--pear);stroke-width:2;stroke-dasharray:7 6}
+.chart svg .pear-pt{fill:var(--pear);stroke:var(--paper);stroke-width:1.4}
+.chart svg .pear-lb{fill:var(--pear);font-size:9.5px}
+.chart svg .hoverline{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 4;opacity:.55}
+.chart svg .hdot{fill:var(--sig);stroke:var(--paper);stroke-width:2}
+.chart svg .inset-bg{fill:rgba(255,255,255,.6);stroke:var(--line-2);stroke-width:1}
+.chart svg .inset-lb{fill:var(--ink-3);font-size:9px}
+.chart svg .band{fill:rgba(201,56,15,.05)}
+.readout{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.ro{padding:14px 16px;border-right:1px solid var(--line)}
+.ro:last-child{border-right:0}
+.ro span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.ro b{display:block;font-family:var(--serif);font-size:clamp(1.2rem,2vw,1.6rem);font-weight:400;letter-spacing:-.02em;margin-top:4px}
+.ro b em{font-style:normal;font-size:.55em;color:var(--ink-3);margin-left:2px}
+.methods{border-top:1px solid var(--line);padding:0 16px}
+.methods summary{cursor:pointer;padding:13px 0;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);list-style:none}
+.methods summary::-webkit-details-marker{display:none}
+.methods summary::before{content:"+ ";color:var(--sig)}
+.methods[open] summary::before{content:"− "}
+.methods p{padding-bottom:16px;font-size:13.5px;line-height:1.65;color:var(--ink-2);max-width:76ch}
+.methods code{font-family:var(--mono);font-size:11.5px;background:rgba(17,17,16,.06);padding:1px 5px;border-radius:3px}
+/* dark band */
+.sec-dark{background:#111110;color:#f3f0e7;border-top:0}
+.sec-dark .sec-title{color:#f3f0e7}
+.sec-dark .sec-title em{color:var(--sig-2)}
+.sec-dark .sec-lede{color:#b9b3a4}
+.sec-dark .kicker{color:#8e8878}
+.sec-dark .kicker .rule{background:rgba(243,240,231,.3)}
+.frame-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.sec-dark .seg{background:rgba(243,240,231,.1)}
+.sec-dark .seg-btn{color:#9d9787}
+.sec-dark .seg-btn.is-on{background:#f3f0e7;color:#111110}
+.frame-wrap{border:1px solid rgba(243,240,231,.16);border-radius:6px;background:radial-gradient(120% 90% at 20% 0%,rgba(224,90,34,.08),transparent 60%),#161614;padding:8px;overflow:hidden}
+.frame-wrap svg{width:100%;height:auto}
+.band-lb{font-family:var(--mono);font-size:10px;letter-spacing:.16em;fill:#8e8878;text-transform:uppercase}
+.mod rect{fill:#1d1d1a;stroke:rgba(243,240,231,.18);stroke-width:1;rx:5;transition:fill .25s,stroke .25s}
+.mod:hover rect,.mod:focus-visible rect{stroke:var(--sig-2);fill:#26241f}
+.mod.is-on rect{fill:#2a201a;stroke:var(--sig-2)}
+.mod{cursor:pointer;outline:none}
+.mod text{fill:#e6e1d5;font-family:var(--sans);font-size:11.5px;letter-spacing:.01em}
+.mod .mt{font-weight:600;font-size:14px;fill:#fff}
+.mod{opacity:.94;transition:opacity .25s}
+.frame-wrap.mode-train .band-infer,.frame-wrap.mode-infer .band-train{opacity:.26}
+.flow{stroke:rgba(243,240,231,.42);stroke-width:1.4;fill:none;stroke-dasharray:5 7;animation:dash 1.7s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.is-paused .flow,.is-paused .reel-chip .rec,.is-paused .pulse{animation-play-state:paused!important}
+.pulse{animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.frame-detail{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:clamp(12px,3vw,32px);align-items:start;border-top:1px solid rgba(243,240,231,.16);padding-top:18px}
+.frame-detail .fn{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--sig-2);text-transform:uppercase;padding-top:4px;min-width:64px}
+.frame-detail h4{font-family:var(--serif);font-size:1.4rem;font-weight:400;letter-spacing:-.01em;color:#f3f0e7}
+.frame-detail p{color:#b9b3a4;font-size:14px;line-height:1.6;margin-top:6px;max-width:66ch}
+/* mechanisms */
+.mech{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,64px);padding-block:clamp(30px,4.6vw,58px);border-top:1px solid var(--line);align-items:center}
+.mech:first-of-type{border-top:0}
+.mech.rev .mech-copy{order:2}
+.mech-k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--sig)}
+.mech h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3.1vw,2.35rem);line-height:1.05;letter-spacing:-.02em;margin-top:10px}
+.mech p{margin-top:12px;color:var(--ink-2);font-size:14.5px;line-height:1.65;max-width:44ch}
+.mech p b{color:var(--ink);font-weight:600}
+.stat-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stat{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line-2);border-radius:4px;color:var(--ink-2)}
+.stat b{color:var(--ink);font-weight:500}
+.panel{border:1px solid var(--line-2);border-radius:6px;padding:clamp(14px,2.4vw,24px);background:rgba(255,255,255,.36)}
+.range{display:flex;align-items:center;gap:14px}
+.range input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--line-2);border-radius:2px;outline:none}
+.range input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--sig);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--sig);cursor:pointer}
+.range input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--sig);border:2px solid var(--paper);cursor:pointer}
+.range output{font-family:var(--mono);font-size:12px;min-width:3.4em;text-align:right;color:var(--ink)}
+.barrow{display:grid;grid-template-columns:130px 1fr 62px;gap:12px;align-items:center;margin-top:14px}
+.barrow span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);line-height:1.4}
+.track{height:12px;background:rgba(17,17,16,.08);border-radius:3px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:3px;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.fill.a{background:var(--ink)}
+.fill.b{background:var(--sig)}
+.barrow b{font-family:var(--mono);font-size:11px;text-align:right;color:var(--ink-2)}
+.stack{display:flex;height:44px;border-radius:4px;overflow:hidden;border:1px solid var(--line-2);background:rgba(17,17,16,.04)}
+.stack div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;transition:width .6s cubic-bezier(.2,.8,.2,1),background .4s;overflow:hidden;white-space:nowrap}
+.stack .th{background:var(--ink);color:var(--paper)}
+.stack .ac{background:var(--sig);color:#fff}
+.stack-note{display:flex;justify-content:space-between;margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+/* benchmarks */
+.bench-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,72px)}
+.bench-cols > div{min-width:0}
+.bench-h{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding-bottom:12px;border-bottom:1px solid var(--line-2);display:flex;justify-content:space-between;gap:10px}
+.brow{display:grid;grid-template-columns:minmax(84px,1fr) 1.5fr 46px 46px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.brow .bl{font-size:13px;line-height:1.3}
+.brow .bl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:2px}
+.bbar{display:grid;gap:3px}
+.bbar i{display:block;height:7px;border-radius:2px;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bbar i.t{background:var(--sig)}
+.bbar i.p{background:var(--pear)}
+.bval{font-family:var(--mono);font-size:11.5px;text-align:right;color:var(--ink)}
+.bval.p{color:var(--ink-3)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:16px;height:5px;border-radius:2px;display:block}
+.bench-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+/* reasoning */
+.reason{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(22px,5vw,64px);align-items:center}
+.rbtn{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);text-align:left;transition:color .2s}
+.rbtn span{font-size:14.5px}
+.rbtn b{font-family:var(--mono);font-size:12px;color:var(--ink-3);transition:color .2s}
+.rbtn:hover span,.rbtn.is-on span{color:var(--sig)}
+.rbtn.is-on b{color:var(--sig)}
+.scale{position:relative;padding-top:8px}
+.scale-track{position:relative;height:220px;border-bottom:1.5px solid var(--line-2);display:flex;align-items:flex-end;gap:10px}
+.scale-bar{flex:0 0 auto;width:76px;background:rgba(17,17,16,.12);border-radius:3px 3px 0 0;transition:height .7s cubic-bezier(.2,.8,.2,1),background .4s;height:6px}
+.scale-bar.on{background:var(--sig)}
+.scale-x{display:flex;justify-content:space-between;margin-top:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.span-note{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--sig);border:1px solid var(--sig);padding:6px 10px;border-radius:999px}
+/* warm start */
+.warm{background:var(--paper-2);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.warm-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper);background:var(--sig);padding:5px 10px;border-radius:3px;margin-bottom:16px}
+.warm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(22px,3vw,34px);border-top:1px solid var(--line-2)}
+.warm-grid div{padding:20px 16px 22px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.warm-grid div:nth-child(4n){border-right:0}
+.warm-grid span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);line-height:1.5;min-height:2.6em}
+.warm-grid b{display:block;font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:400;letter-spacing:-.03em;margin-top:6px}
+.warm-grid b em{font-style:normal;font-size:.5em;color:var(--ink-3)}
+.warm-grid small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:5px}
+.warm-explain{margin-top:clamp(18px,2.4vw,26px);max-width:70ch;font-size:14.5px;color:var(--ink-2);line-height:1.65}
+.warm-explain b{color:var(--ink)}
+/* authors */
+.auth-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0;border-top:1px solid var(--line)}
+.auth{display:flex;align-items:baseline;gap:4px;padding:11px 8px 11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.auth sup{font-family:var(--mono);font-size:9px;color:var(--sig);transform:translateY(-.25em)}
+.auth-num{font-family:var(--mono);font-size:9px;color:var(--ink-3);width:1.6em;flex:none;letter-spacing:.06em}
+.affil{margin-top:22px;display:grid;gap:6px}
+.affil div{display:flex;gap:10px;font-size:14px;color:var(--ink-2)}
+.affil span{font-family:var(--mono);font-size:10px;color:var(--ink-3);width:1.6em;flex:none;padding-top:3px}
+.notes{margin-top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-3);line-height:1.9}
+.cite{margin-top:clamp(30px,4vw,48px);border:1px solid var(--line-2);border-radius:6px;padding:clamp(16px,2.6vw,26px);background:rgba(255,255,255,.4)}
+.cite-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.cite-h h3{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:400}
+.cite p{font-family:var(--mono);font-size:12px;line-height:1.85;color:var(--ink-2);word-break:break-word}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+/* footer */
+.foot{border-top:1px solid var(--line-2);padding-block:clamp(30px,4vw,52px)}
+.foot-in{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:baseline}
+.foot p{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);line-height:2}
+.foot a:hover{color:var(--sig)}
+.warnbar{display:none;background:var(--sig);color:#fff;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:8px var(--gut);text-align:center}
+.warnbar.on{display:block}
+/* reveal */
+.r-init{opacity:0;transform:translateY(16px)}
+.r-in{opacity:1;transform:none;transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .r-init{opacity:1;transform:none}
+}
+/* responsive */
+@media (max-width:1100px){
+  .metrics{grid-template-columns:repeat(3,1fr)}
+  .metric:nth-child(3){border-right:0}
+  .metric:nth-child(4),.metric:nth-child(5){border-top:1px solid var(--line)}
+  .warm-grid{grid-template-columns:repeat(2,1fr)}
+  .warm-grid div:nth-child(2n){border-right:0}
+}
+@media (max-width:860px){
+  .nav-links{position:fixed;left:0;right:0;top:var(--nav);background:var(--paper);border-bottom:1px solid var(--line-2);flex-direction:column;align-items:flex-start;gap:0;padding:8px var(--gut) 20px;display:none;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+  .nav-links.open{display:flex}
+  .nav-links a{width:100%;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
+  .nav-links a::after{display:none}
+  .burger{display:flex}
+  .theater{grid-template-columns:1fr}
+  .theater-rail{position:static}
+  .tasklist{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+  .tasklist li:nth-child(odd){border-right:1px solid var(--line);padding-right:8px}
+  .mech,.mech.rev .mech-copy{grid-template-columns:1fr;order:0}
+  .mech{grid-template-columns:1fr;gap:18px}
+  .bench-cols{grid-template-columns:1fr;gap:34px}
+  .reason{grid-template-columns:1fr;gap:22px}
+  .readout{grid-template-columns:1fr 1fr}
+  .ro:nth-child(2){border-right:0}
+  .ro:nth-child(3),.ro:nth-child(4){border-top:1px solid var(--line)}
+  .frame-detail{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .metrics{grid-template-columns:1fr 1fr}
+  .metric{padding-right:10px}
+  .metric:nth-child(2n){border-right:0}
+  .metric:nth-child(3){border-right:1px solid var(--line)}
+  .metric:nth-child(n+3){border-top:1px solid var(--line)}
+  .metric dd{font-size:1.9rem}
+  .metric dt{min-height:auto}
+  .brand-tag{display:none}
+  .pill .lbl{display:none}
+  .pill{padding:7px 10px}
+  .hero-media video{aspect-ratio:16/9;object-fit:contain}
+  .brow{grid-template-columns:minmax(76px,1fr) 1.2fr 40px 40px;gap:7px}
+  .brow .bl{font-size:12px}
+  .bval{font-size:10.5px}
+  .barrow{grid-template-columns:104px 1fr 54px}
+  .barrow span{font-size:9px}
+  .warm-grid{grid-template-columns:1fr}
+  .warm-grid div{border-right:0!important}
+  .auth-list{grid-template-columns:1fr 1fr}
+  .tasklist{grid-template-columns:1fr}
+  .tasklist li:nth-child(odd){border-right:0;padding-right:0}
+  .stack div{font-size:9px}
+}
+
+/* Reviewed responsive controls and readable diagram navigation. */
+#suiteSeg{max-width:100%;overflow-x:auto}
+.frame-wrap{overflow:auto;overscroll-behavior-x:contain;scrollbar-color:#c9380f #161614}
+.frame-wrap svg{min-width:820px}
+.frame-hint{color:#b9b3a4;font:11px var(--mono);margin:12px 0}
+.is-paused *, .is-paused *::before, .is-paused *::after{animation-play-state:paused!important;transition-duration:0s!important}
+.is-paused .r-init{opacity:1;transform:none}
+.brow[tabindex]{cursor:pointer;border-radius:3px}
+.brow.is-selected{background:rgba(201,56,15,.06)}
+.benchmark-detail{min-height:3em;margin-top:14px;font-size:13px;color:var(--ink-2)}
+.observation-controls{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.observation-controls[hidden]{display:none}
+.observation-controls input{flex:1;min-width:100px;accent-color:var(--sig)}
+.observation-controls output{font:11px var(--mono);width:100%;color:var(--ink-2)}
+@media(max-width:560px){.hero-h1{font-size:clamp(2.4rem,10.8vw,3.5rem)}.chart svg text{font-size:11px;letter-spacing:0}.chart-bar .seg-btn{padding:8px 10px;font-size:10px}.frame-top .seg-btn{padding:8px 10px}.scale-x{flex-wrap:wrap;gap:6px}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<div class="warnbar" id="warnbar" role="status">Live data could not be loaded — showing the headline results only.</div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Phycoder — back to top">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
+      <span class="brand-name">Phycoder</span>
+      <span class="brand-tag">SPARK</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Section navigation">
+      <a href="#footage">Footage</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#framework">Framework</a>
+      <a href="#mechanisms">Mechanisms</a>
+      <a href="#results">Results</a>
+      <a href="#authors">Authors</a>
+    </nav>
+    <div class="nav-act">
+      <button class="pill" id="pauseBtn" aria-pressed="false" title="Pause decorative motion and autoplaying video">
+        <span class="dot" aria-hidden="true"></span><span class="lbl">Pause motion</span>
+      </button>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
 <main id="main">
-<section class="hero section-shell" id="home"><div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> PHYSICAL INTELLIGENCE, LEARNED</p><h1>Think deeply.<br>Act <em>physically.</em></h1><p class="hero-description">Meet <strong>Phycoder</strong>. A vision-language model that turns observations into robot actions—trained with pure reinforcement learning, powered by <strong>SPARK</strong>.</p><div class="hero-links"><a class="button button-primary" href="assets/phycoder-paper.pdf" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#loop">Explore the system</a></div><p class="hero-meta">Qwen3.8-27B <span>·</span> Native robot-use <span>·</span> December 2026</p></div>
-<div class="hero-visual" aria-label="Conceptual robot action-loop illustration"><div class="visual-topline"><span><i class="live-dot"></i> NATIVE ROBOT-USE</span><span id="hero-phase-label">01 / OBSERVE</span></div>
-<svg class="robot-scene" viewBox="0 0 560 460" role="img" aria-labelledby="robot-title"><title id="robot-title">Schematic robot arm observing, planning, moving and verifying an object placement</title><defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#5fd3b5" stroke-opacity=".1"/></pattern><radialGradient id="aura"><stop stop-color="#5fd3b5" stop-opacity=".12"/><stop offset="1" stop-color="#5fd3b5" stop-opacity="0"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="3"/></filter></defs>
-<ellipse class="scene-aura" cx="290" cy="240" rx="240" ry="210" fill="url(#aura)"/><g class="scene-floor"><path d="M20 295 260 170 540 305 300 445Z" fill="url(#grid)" stroke="#5fd3b5" stroke-opacity=".17"/><path d="M20 295 300 445 540 305" fill="none" stroke="#5fd3b5" stroke-opacity=".25"/></g>
-<g class="scan-cone"><path d="M460 86 310 285 490 333Z" fill="#a48bff" fill-opacity=".05" stroke="#a48bff" stroke-opacity=".25" stroke-dasharray="4 6"/><rect x="440" y="65" width="47" height="32" rx="8" fill="#151823" stroke="#a48bff"/><circle cx="463" cy="81" r="8" fill="none" stroke="#a48bff"/><text x="437" y="53" fill="#a48bff" font-size="11">RGB + proprioception</text></g>
-<g class="target-zone"><ellipse cx="422" cy="332" rx="52" ry="27" fill="#5fd3b5" fill-opacity=".07" stroke="#5fd3b5" stroke-dasharray="5 5"/><path d="m398 331 16 9 29-21" fill="none" stroke="#5fd3b5" stroke-width="2" class="success-mark"/></g>
-<path class="waypoint-path" d="M264 195C310 140 358 173 385 235S413 292 422 310" fill="none" stroke="#5fd3b5" stroke-width="1.6" stroke-dasharray="5 7"/><g class="waypoint-dots" fill="#5fd3b5"><circle cx="264" cy="195" r="4"/><circle cx="329" cy="172" r="4"/><circle cx="385" cy="235" r="4"/><circle cx="422" cy="310" r="4"/></g><circle class="path-particle" r="5" fill="#5fd3b5"/>
-<g class="robot-base"><ellipse cx="163" cy="342" rx="55" ry="27" fill="#10171b" stroke="#465b61"/><path d="M125 313v27c18 18 57 18 76 0v-27" fill="#202b31" stroke="#60727a"/><ellipse cx="163" cy="313" rx="38" ry="18" fill="#2b3b42" stroke="#8ca3a8"/></g>
-<g class="robot-arm"><path d="M164 309 129 210 211 135 273 191" fill="none" stroke="#0b1014" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/><path d="M164 309 129 210 211 135 273 191" fill="none" stroke="#849da3" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><path d="M164 309 129 210 211 135 273 191" fill="none" stroke="#c3d5d6" stroke-width="6" stroke-opacity=".4" stroke-linecap="round"/><g fill="#131d23" stroke="#5fd3b5" stroke-width="2"><circle cx="164" cy="309" r="14"/><circle cx="129" cy="210" r="15"/><circle cx="211" cy="135" r="15"/><circle cx="273" cy="191" r="10"/></g><path d="m273 198-15 22v14m15-36 14 22v14" fill="none" stroke="#b9cecf" stroke-width="5" stroke-linecap="round"/></g>
-<g class="scene-object"><path d="m255 248 22-12 24 13-22 13Z" fill="#c1b0ff"/><path d="m255 248 24 14v26l-24-14Z" fill="#8872c8"/><path d="m279 262 22-13v26l-22 13Z" fill="#a48bff"/></g>
-<g class="scene-labels" fill="#7c999b" font-size="11"><text x="49" y="398">URDF / BASE FRAME</text><text x="360" y="382">MULTI-WAYPOINT CHUNK</text></g></svg>
-<div class="visual-terminal"><span class="terminal-dot"></span><code id="hero-receipt">state.observe(rgb, proprioception)</code><span class="terminal-status" id="hero-status">OBSERVING</span></div><p class="illustration-note">Mechanism illustration · schematic motion</p></div>
-<div class="hero-footnote"><span>NO DEMONSTRATIONS</span><span>NO EXTERNAL 3D TOOLS</span><span>NO HAND-DESIGNED CURRICULUM</span><span>NATIVE REASONING</span></div></section>
-<div class="metrics-strip section-shell"><div><strong data-count="75" data-decimals="1">75.0</strong><span class="metric-unit">%</span><p>LIBERO success</p></div><div><strong data-count="3.1" data-decimals="1">3.1</strong><span class="metric-unit">k</span><p>H100 GPU-hours¹</p></div><div><strong data-count="2.89" data-decimals="2">2.89</strong><p>Rounds per success</p></div><div><strong data-count="72.5" data-decimals="1">72.5</strong><span class="metric-unit">%</span><p>LIBERO-Plus, zero-shot</p></div></div>
-<section class="section-shell chapter" id="loop"><div class="chapter-heading reveal"><p class="eyebrow">01 / THE AGENT</p><h2>From pixels<br>to <em>physical code.</em></h2><p>Observe the present. Reason about the next move. Execute a chunk of waypoints. Use the outcome to decide again.</p></div>
-<div class="loop-panel reveal"><div class="loop-controls" role="group" aria-label="Robot loop steps"><button data-step="0" class="step-button is-active" aria-pressed="true"><span>01</span> Observe</button><button data-step="1" class="step-button" aria-pressed="false"><span>02</span> Reason</button><button data-step="2" class="step-button" aria-pressed="false"><span>03</span> Act</button><button data-step="3" class="step-button" aria-pressed="false"><span>04</span> Verify</button><button id="loop-play" class="small-button" aria-pressed="false" aria-label="Pause loop playback">Pause loop</button></div><div class="loop-detail"><div><p class="eyebrow" id="loop-kicker">A FRESH CAUSAL STATE</p><h3 id="loop-title">See what matters now.</h3><p id="loop-description">Two RGB camera views and robot proprioception describe the current world. A compact execution receipt carries forward the last action’s outcome.</p></div><div class="code-window"><div class="code-window-bar"><i></i><i></i><i></i><span>conceptual interface</span></div><pre id="loop-code">observation = {
-  cameras: [front_rgb, wrist_rgb],
-  robot: proprioception,
-  last_action: execution_receipt
-}</pre></div></div><div class="loop-bottom"><span>Reasoning stays native.</span><span>Actions use the robot’s URDF.</span><span>Feedback closes the loop.</span></div></div></section>
-<section class="section-shell chapter" id="results"><div class="chapter-heading reveal"><p class="eyebrow">02 / LESS COMPUTE, MORE CAPABILITY</p><h2>A steeper<br><em>learning curve.</em></h2><p>From 8.1% to 75.0% success. All 40 LIBERO tasks enter training from the very first step.</p></div>
-<div class="results-layout reveal"><div class="compute-panel"><div class="panel-heading"><h3>The cost of learning</h3><span class="data-tag">FROM ZERO</span></div><p class="chart-label">Hardware-normalized H100 GPU-hours¹</p><div class="compute-row"><div><span>Phycoder</span><strong>3,100</strong></div><div class="bar-track"><div class="bar-fill teal" style="--bar:9.394%"></div></div></div><div class="compute-row"><div><span>PEAR</span><strong>33,000</strong></div><div class="bar-track"><div class="bar-fill violet" style="--bar:100%"></div></div></div><div class="compute-ratio"><strong>10.6×</strong><p>less normalized compute<br><span>75.0% vs. 74.4% success²</span></p></div><p class="fine-print">¹ Dense-BF16 H100-equivalent compute. ² Phycoder uses fixed held-out starts and equal-suite macro averaging; PEAR uses its published standard evaluation.</p></div>
-<div class="benchmark-panel"><div class="panel-heading"><h3>Success, across settings</h3><span class="chart-label">SUCCESS / %</span></div><div class="segmented" role="group" aria-label="Benchmark view"><button data-benchmark="suites" class="is-active" aria-pressed="true">LIBERO suites</button><button data-benchmark="ood" aria-pressed="false">Zero-shot OOD</button></div><div class="chart-legend"><span class="legend-teal">Phycoder</span><span class="legend-violet">PEAR</span></div><div id="benchmark-chart" class="comparison-chart"><p>Spatial: 87.5% / 85.8% · Object: 95.0% / 97.0% · Goal: 70.0% / 61.4% · Long: 47.5% / 53.2% (Phycoder / PEAR)</p></div><p id="benchmark-note" class="fine-print">Same backbone scale. Evaluation protocols differ as described alongside.</p></div></div>
-<figure class="paper-figure reveal"><button class="figure-zoom" data-lightbox="assets/fig3.png" data-caption="From-zero learning efficiency and emergent reasoning scaling — original paper Figure 3." aria-label="Enlarge the original learning efficiency plot"><img src="assets/fig3.png" alt="Original paper plot of success against normalized H100 GPU-hours, with an inset magnifying Phycoder’s 0–3.1k-hour growth, and reasoning-token distributions." loading="lazy" width="1800" height="714"><span>View original figure <b aria-hidden="true">↗</b></span></button><figcaption><span>THE ORIGINAL LEARNING CURVE</span> A close-up of Phycoder’s ascent is embedded in the paper plot. Click to inspect.</figcaption></figure></section>
-<section class="context-section chapter" id="context"><div class="section-shell context-layout"><div class="chapter-heading reveal"><p class="eyebrow">03 / THINK DEEPLY. REMEMBER SELECTIVELY.</p><h2>More reasoning.<br><em>Less baggage.</em></h2><p>A long thought does not need a long transcript. Phycoder keeps a bounded causal state: fresh observations, proprioception, and the last execution receipt.</p><div class="context-facts"><div><strong>9.4k</strong><span>verified prompt peak</span></div><div><strong>&lt;14k</strong><span>prompt budget</span></div><div><strong>0%</strong><span>context overflow</span></div></div></div><div class="context-demo reveal"><div class="panel-heading"><h3>The memory window</h3><span class="data-tag">ILLUSTRATION</span></div><label class="range-label" for="rounds">Interaction round <output id="rounds-value" for="rounds">8</output></label><input id="rounds" type="range" min="1" max="30" value="8"><div class="memory-row"><div><span>Full history</span><code>O(t)</code></div><div id="history-frames" class="frame-strip" aria-label="Accumulated history frames"></div></div><div class="memory-row bounded"><div><span>Phycoder</span><code>O(1)</code></div><div class="bounded-frames"><span>RGB × 2</span><span>Robot state</span><span>Receipt</span></div></div><p id="memory-description">At round 8, full history retains 8 rounds. Phycoder keeps one fresh state.</p><p class="fine-print">Schematic scaling, not measured token counts. Drag to explore.</p></div></div></section>
-<section class="section-shell chapter" id="spark"><div class="chapter-heading reveal"><p class="eyebrow">04 / THE SPARK TRAINING FRAMEWORK</p><h2>Learning from<br><em>physical consequences.</em></h2><p>Binary simulator outcomes become useful training signals through state-aligned credit, balanced updates, and persistent exploration.</p></div>
-<div class="spark-stage reveal"><div class="stage-number">01</div><div class="stage-copy"><p class="eyebrow">SA-HDPO</p><h3>Compare from the same state.</h3><p>Physical rollouts branch. State-aligned credit compares choices at shared starting states, while hierarchical signals connect successful continuations.</p><span class="method-tag">Exact GRPO equivalence in the single-turn case</span></div><div class="branch-visual" role="img" aria-label="Schematic shared state branching into successful and unsuccessful outcomes"><svg viewBox="0 0 420 205"><path class="flow-line" d="M54 102H135Q165 102 185 45H270M135 102Q165 102 185 160H270M270 45H365M270 160H365" fill="none" stroke="#5fd3b5" stroke-width="1.6" stroke-dasharray="5 7"/><g fill="#10161c" stroke="#53656c"><circle cx="54" cy="102" r="23"/><circle cx="270" cy="45" r="20"/><circle cx="270" cy="160" r="20"/><circle cx="365" cy="45" r="17"/><circle cx="365" cy="160" r="17"/></g><g fill="#ecebe6" font-size="12" text-anchor="middle"><text x="54" y="106">sₜ</text><text x="270" y="49">a₁</text><text x="270" y="164">a₂</text><text x="365" y="49" fill="#5fd3b5">1</text><text x="365" y="164" fill="#a48bff">0</text></g><text x="30" y="151" fill="#8b979e" font-size="11">shared state</text><text x="310" y="101" fill="#8b979e" font-size="11">binary reward</text></svg><span class="illustration-note">Credit-assignment schematic</span></div></div>
-<div class="spark-stage reveal"><div class="stage-number">02</div><div class="stage-copy"><p class="eyebrow">THOUGHT–ACTION BALANCE</p><h3>Give actions their share.</h3><p>Long reasoning traces can dominate raw token counts. Balancing their weighted contribution makes room for learning the physical action.</p></div><div class="balance-demo"><div class="segmented" role="group" aria-label="Token contribution view"><button data-balance="raw" aria-pressed="false">Raw tokens</button><button data-balance="balanced" class="is-active" aria-pressed="true">Balanced</button></div><div class="balance-track"><div id="thought-weight" style="width:50%"><span>Thought</span><strong>50%</strong></div><div id="action-weight" style="width:50%"><span>Action</span><strong>50%</strong></div></div><p id="balance-note" class="fine-print">50/50 weighted token contribution; this does not imply equal parameter-gradient norms.</p></div></div>
-<div class="spark-stage reveal"><div class="stage-number">03</div><div class="stage-copy"><p class="eyebrow">CLEAN TAILS + FRONTIER SELF-REPLAY</p><h3>Keep the hard tasks moving.</h3><p>Gate unproductive tails and replay near-success states. Long tasks stay in the training stream, without waiting for every stalled trajectory.</p><div class="inline-metrics"><span><strong>2.17×</strong> learner throughput</span><span><strong>68.7%</strong> Long-task admission</span></div></div><div class="queue-demo"><div class="queue-label"><span>ROLLOUT STREAM</span><span>LEARNER</span></div><div class="queue-lane"><span class="queue-task">Spatial</span><span class="queue-task long">Long</span><span class="queue-task">Object</span><span class="queue-task long">Replay</span><i class="queue-gate"></i></div><p class="fine-print">Dispatch illustration. Long-task admission rises from 43.6% to 68.7%.</p></div></div></section>
-<section class="thinking-section chapter" id="thinking"><div class="section-shell"><div class="chapter-heading reveal"><p class="eyebrow">05 / ADAPTIVE DELIBERATION</p><h2>Think as much<br>as the <em>moment needs.</em></h2><p>Native reasoning expands with interaction difficulty. Select a regime to explore the measured token scale.</p></div><div class="thinking-demo reveal"><div class="thinking-options" role="group" aria-label="Reasoning regime"><button data-thinking="one_round" class="is-active" aria-pressed="true"><span>01</span> Single-round success</button><button data-thinking="recovery" aria-pressed="false"><span>02</span> Slip recovery</button><button data-thinking="multi_round" aria-pressed="false"><span>03</span> Multi-round episode</button></div><div class="thinking-readout"><p class="eyebrow" id="thinking-label">SINGLE-ROUND SUCCESS</p><div><strong id="thinking-value">801</strong><span>tokens</span></div><div class="thinking-meter"><div id="thinking-fill" style="width:6.905%"></div></div><p id="thinking-note">Median reasoning tokens for single-round successes.</p><span class="data-tag">14.5× EPISODE-LEVEL SPAN</span></div></div><p class="section-note">Recovery is reported per turn; multi-round reasoning is cumulative per episode. The controls display measured summaries, not generated reasoning transcripts.</p></div></section>
-<section class="section-shell chapter" id="robustness"><div class="chapter-heading reveal"><p class="eyebrow">06 / BEYOND THE TRAINING WORLD</p><h2>When the world shifts,<br><em>keep acting.</em></h2><p>A locked from-zero checkpoint. 1,080 held-out episodes. No additional training on the OOD benchmarks.</p></div><div class="robustness-summary reveal"><div><span>LIBERO-Plus</span><strong>72.5<small>%</small></strong><p>vs. 62.2% PEAR · 280 episodes</p></div><div><span>LIBERO-Pro</span><strong>62.4<small>%</small></strong><p>vs. 62.1% PEAR · 800 episodes</p></div><div><span>Simulator faults</span><strong>0</strong><p>Across all 1,080 episodes</p></div></div><div class="ood-panel reveal"><div class="panel-heading"><h3>Seven ways to change the world</h3><div class="chart-legend"><span class="legend-teal">Phycoder</span><span class="legend-violet">PEAR</span></div></div><div id="ood-chart" class="comparison-chart"><p>Initial state 80.0 / 37.9 · Sensor noise 80.0 / 60.0 · Background 77.5 / 70.8 · Object layout 70.0 / 65.4 · Illumination 70.0 / 69.8 · Camera 65.0 / 67.5 · Language 65.0 / 68.4. Success %, Phycoder / PEAR.</p></div><p class="fine-print">LIBERO-Plus overall 95% CI: 67.0–77.4%. PEAR is stronger on Camera and Language; all seven axes are shown.</p></div>
-<div class="warm-start reveal"><div><p class="eyebrow">A SEPARATE WARM-START EXTENSION</p><h3>Keep learning.<br>Keep general intelligence.</h3><p>After 30 continued online updates from a warm-started checkpoint, embodied capability grows while the mean across nine general benchmarks rises from 80.84 to 81.12.</p></div><div class="warm-metrics"><div><strong>81.35%</strong><span>Standard LIBERO</span></div><div><strong>72.34%</strong><span>LIBERO-Pro</span></div><div><strong>+0.28 pp</strong><span>General benchmark mean</span></div><div><strong>15 → 90%</strong><span>TwoArmLift success</span></div></div></div></section>
-<section class="paper-section chapter" id="paper"><div class="section-shell"><div class="chapter-heading reveal"><p class="eyebrow">READ THE RESEARCH</p><h2>Phycoder<span class="brand-dot">.</span></h2><p class="paper-title">Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use</p><div class="hero-links"><a class="button button-primary" href="assets/phycoder-paper.pdf" target="_blank" rel="noopener">Download paper <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/manifoldai-research/phycoder" target="_blank" rel="noopener">Website source <span aria-hidden="true">↗</span></a></div></div><div class="authors reveal"><span>Xvyuan Liu<sup>1,*</sup></span> <span>Honglin Zhang<sup>1,*</sup></span> <span>Zhiheng Zheng<sup>1</sup></span> <span>Zhaolu Wang<sup>3</sup></span> <span>Zhuohang Li<sup>1</sup></span> <span>Jingbo Xu<sup>1</sup></span> <span>Yuwei Du<sup>1</sup></span> <span>Jianjie Fang<sup>1</sup></span> <span>Xin Zhang<sup>2</sup></span> <span>Rongze Tang<sup>3</sup></span> <span>Wentao Jiang<sup>4</sup></span> <span>Zinuo Zhang<sup>1</sup></span> <span>Changxi Wen<sup>1</sup></span> <span>Xinchang Zhang<sup>1</sup></span> <span>Zekai Chen<sup>1</sup></span> <span>Lihong Wang<sup>2</sup></span> <span>Liangwei Qin<sup>2</sup></span> <span>Yiping Ma<sup>2</sup></span> <span>Shuohang Zhang<sup>2</sup></span> <span>Fengli Xu<sup>1</sup></span> <span>Wei Wu<sup>2</sup></span> <span>Chen Gao<sup>1,†</sup></span> <span>Yong Li<sup>1,†</sup></span></div><div class="affiliations"><span><sup>1</sup> Tsinghua University</span><span><sup>2</sup> Manifold AI</span><span><sup>3</sup> Zhongguancun Academy</span><span><sup>4</sup> Xi’an Jiaotong University</span></div><p class="author-notes">* Equal contribution; order decided by a coin flip. † Corresponding authors.</p><details class="citation"><summary>Cite this working paper</summary><div class="citation-header"><span>BIBTEX / 2026</span><button id="copy-citation" class="small-button">Copy citation</button></div><pre id="citation-text">@misc{liu2026phycoder,
-  title = {Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use},
-  author = {Xvyuan Liu and Honglin Zhang and Zhiheng Zheng and Zhaolu Wang and Zhuohang Li and Jingbo Xu and Yuwei Du and Jianjie Fang and Xin Zhang and Rongze Tang and Wentao Jiang and Zinuo Zhang and Changxi Wen and Xinchang Zhang and Zekai Chen and Lihong Wang and Liangwei Qin and Yiping Ma and Shuohang Zhang and Fengli Xu and Wei Wu and Chen Gao and Yong Li},
-  year = {2026},
-  howpublished = {Working paper},
-  url = {https://manifoldai-research.github.io/phycoder/}
-}</pre><p id="copy-status" class="fine-print" aria-live="polite"></p></details></div></section>
-</main><footer class="site-footer section-shell"><a class="brand" href="#home">phycoder<span class="brand-dot">.</span></a><span>Tsinghua University × Manifold AI</span><a href="https://r2si.worldscape.io/" target="_blank" rel="noopener">Related project: R²SI ↗</a><span>Research · 2026</span></footer>
-<dialog id="figure-dialog" class="figure-dialog" aria-labelledby="figure-caption"><button id="close-figure" class="icon-button" aria-label="Close enlarged figure">Close ×</button><div class="figure-dialog-scroll"><img id="figure-full" src="assets/fig3.png" alt="Enlarged original paper figure"></div><p id="figure-caption"></p><p class="fine-print">Scroll horizontally on small screens to inspect the full figure.</p></dialog>
-<noscript><div class="noscript-note">Interactive controls require JavaScript. Paper figures and headline results remain available above.</div></noscript>
-</body></html>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker"><span class="rule"></span>Phycoder · physical coding model — <time datetime="2026-12">December 2026</time></p>
+    <h1 class="display hero-h1">
+      <span>Efficient</span>
+      <span class="it">reinforcement learning</span>
+    </h1>
+    <p class="hero-sub">Physical intelligence that learns <b>efficiently</b> and acts with <b>fewer interactions</b>. A physical coding model trained from Qwen3.8-27B through simulator rewards — no demonstrations, no manual curriculum, native URDF actions, reasoning preserved.</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="assets/phycoder-paper.pdf">Read the paper <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-ghost" href="#evidence">Explore the evidence <span aria-hidden="true">↓</span></a>
+    </div>
+    <p class="hero-note"><b>Phycoder</b> is the model that codes actions. <b>SPARK</b> is the reinforcement-learning trainer that makes training efficient.</p>
+  </div>
+
+  <figure class="hero-media">
+    <video id="heroReel" src="assets/hero-reel.mp4" poster="assets/hero-reel.jpg" muted loop playsinline controls preload="metadata" aria-label="Twenty-second silent montage of four Phycoder on Franka physical recordings: tic-tac-toe, 4x4 Sudoku, sliding puzzle, painting.">
+      <p class="fallback">Your browser cannot play this video. <a href="assets/hero-reel.mp4">Download the montage (MP4)</a>.</p>
+    </video>
+    <div class="reel-chip"><span class="rec" aria-hidden="true"></span>Hero reel · 20 s · silent</div>
+    <figcaption>
+      <span><b>Four physical recordings</b> — Phycoder × Franka</span>
+      <span>tic-tac-toe 25 s</span><span>4×4 Sudoku 35 s</span><span>sliding puzzle 37 s</span><span>painting 60 s</span>
+      <span>Original speed labels preserved per clip</span>
+    </figcaption>
+  </figure>
+
+  <div class="wrap">
+    <dl class="metrics" id="metrics">
+      <div class="metric"><dt>LIBERO success, all 40 tasks jointly from step 0</dt><dd><span class="num hl" data-count="75.0" data-dec="1">75.0</span><span class="u">%</span><small>from 8.1% at step 0</small></dd></div>
+      <div class="metric"><dt>H100-equivalent GPU-hours to reach it</dt><dd><span class="u">~</span><span class="num" data-count="3.1" data-dec="1">3.1</span><span class="u">k</span><small>PEAR: 33k — over 10× less</small></dd></div>
+      <div class="metric"><dt>Interaction rounds per successful episode</dt><dd><span class="num hl" data-count="2.89" data-dec="2">2.89</span><small>PEAR: 19.7 — 6.8× fewer rounds</small></dd></div>
+      <div class="metric"><dt>Learner throughput</dt><dd><span class="num" data-count="2.17" data-dec="2">2.17</span><span class="u">×</span><small>relative to the baseline trainer</small></dd></div>
+      <div class="metric"><dt>Context budget overflow</dt><dd><span class="num" data-count="0" data-dec="0">0</span><span class="u">%</span><small>peak 9.4k of 14k tokens</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ FOOTAGE ============ -->
+<section class="sec" id="footage" aria-labelledby="footageTitle">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="kicker"><span class="rule"></span>02 — Footage</p>
+      <h2 class="sec-title" id="footageTitle">Watch it decide, then watch it <em>recover</em>.</h2>
+      <p class="sec-lede">Selected Phycoder × Franka clips and recorded RoboLab observation replays. Choose a task to explore its actions through physical footage or paired simulator camera views.</p>
+    </div>
+
+    <div class="theater">
+      <div class="theater-rail" data-reveal>
+        <div class="seg" role="tablist" aria-label="Footage source">
+          <button class="seg-btn is-on" role="tab" id="tabReal" aria-selected="true" aria-controls="stagePanel" data-tab="real">Real robot</button>
+          <button class="seg-btn" role="tab" id="tabSim" aria-selected="false" aria-controls="stagePanel" data-tab="sim">Simulator</button>
+        </div>
+        <ul class="tasklist" id="taskList" role="listbox" aria-label="Recordings in this gallery"></ul>
+        <p class="rail-note" id="railNote">Loading recordings…</p>
+      </div>
+
+      <div class="theater-stage" data-reveal>
+        <div class="stage-frame" id="stagePanel" role="tabpanel" aria-labelledby="tabReal" tabindex="-1">
+          <video id="stageVideo" controls playsinline preload="none" poster="assets/hero-reel.jpg" aria-describedby="stageTitle stageDesc">
+            <p class="fallback">Your browser cannot play this video. <a href="assets/hero-reel.mp4">Download the hero reel</a>.</p>
+          </video>
+          <div class="stage-tag" id="stageTag" hidden></div>
+        </div>
+        <div class="stage-cap">
+          <h3 id="stageTitle">Loading recordings…</h3>
+          <p id="stageDesc"></p>
+          <div class="chips" id="stageMeta"></div>
+          <div class="observation-controls" id="observationControls" hidden><button class="btn-mini" id="observationPrev" aria-label="Previous observation">←</button><input id="observationIndex" type="range" min="0" max="0" value="0" aria-label="Recorded observation" aria-describedby="observationLabel"><button class="btn-mini" id="observationNext" aria-label="Next observation">→</button><output id="observationLabel" for="observationIndex"></output></div>
+          <details id="stageProvenance" hidden><summary>Run details</summary><p id="provenanceBody"></p></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVIDENCE ============ -->
+<section class="sec" id="evidence" aria-labelledby="evidenceTitle">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="kicker"><span class="rule"></span>03 — Evidence</p>
+      <h2 class="sec-title" id="evidenceTitle">Seventy-five percent, in about a tenth of the <em>compute</em>.</h2>
+      <p class="sec-lede">Every point is a measured checkpoint. Phycoder rises from 8.1% to 75.0% across 34 checkpoints and 3,069.9 normalized H100-hours; PEAR reaches 74.4% at 33,088 hours. Hover, tap or use arrow keys to inspect a checkpoint.</p>
+    </div>
+
+    <div class="chart-shell" data-reveal>
+      <div class="chart-bar">
+        <div class="seg" role="group" aria-label="Plot scale">
+          <button class="seg-btn is-on" data-mode="full" aria-pressed="true">Full scale</button>
+          <button class="seg-btn" data-mode="zoom" aria-pressed="false">Close-up 0–3.1k</button>
+        </div>
+        <div class="seg" id="suiteSeg" role="group" aria-label="LIBERO series"></div>
+        <button class="btn-mini grow" id="replayBtn">Replay growth</button>
+      </div>
+      <div class="chart" id="chart" role="slider" tabindex="0" aria-label="LIBERO success against normalized H100 GPU-hours. Use left and right arrow keys to step through measured checkpoints." aria-valuemin="0" aria-valuemax="33" aria-valuenow="33" aria-valuetext="Loading"></div>
+      <div class="readout" id="readout">
+        <div class="ro"><span>Checkpoint</span><b id="roIter">—</b></div>
+        <div class="ro"><span>Normalized H100-h</span><b id="roHours">—</b></div>
+        <div class="ro"><span>LIBERO success</span><b id="roSucc">—</b></div>
+        <div class="ro"><span>Rounds / success</span><b id="roRounds">—</b></div>
+      </div>
+      <details class="methods">
+        <summary>Protocol &amp; normalization</summary>
+        <div id="methodsBody"><p>Phycoder is evaluated on all 40 LIBERO tasks jointly from step 0; PEAR's figures are its four published milestones. Compute is converted to a common normalized H100-hour scale before comparison, so both curves are expressed in the same unit even though the underlying hardware mix differs. Interaction rounds are counted per successful episode — a decision-count measure, not wall-clock speed.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FRAMEWORK ============ -->
+<section class="sec sec-dark" id="framework" aria-labelledby="frameTitle">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="kicker"><span class="rule"></span>04 — Framework</p>
+      <h2 class="sec-title" id="frameTitle">Two layers: a policy that codes, a trainer that spends tokens where they <em>matter</em>.</h2>
+      <p class="sec-lede">Phycoder infers. SPARK trains. Select any module to read its role. The animation is a descriptive diagram of the mechanism — not a measured experiment.</p>
+    </div>
+
+    <div class="frame-top">
+      <div class="seg" id="modeSeg" role="group" aria-label="Highlight layer">
+        <button class="seg-btn is-on" data-layer="all" aria-pressed="true">Both layers</button>
+        <button class="seg-btn" data-layer="infer" aria-pressed="false">Inference</button>
+        <button class="seg-btn" data-layer="train" aria-pressed="false">Training</button>
+      </div>
+      <button class="btn-mini" id="flowBtn" aria-pressed="false" style="border-color:rgba(243,240,231,.3);color:#cfc9ba">Pause flow</button>
+      <span class="chip" style="border-color:rgba(243,240,231,.24);color:#9d9787;background:transparent">Descriptive mechanism</span>
+    </div>
+
+    <p class="frame-hint">Tap a module to explore. On smaller screens, swipe across the diagram.</p><div class="frame-wrap mode-all" id="frameWrap" tabindex="0" aria-label="Scrollable interactive framework">
+      <svg id="frameSvg" viewBox="0 0 1000 660" role="group" aria-label="Phycoder inference loop and SPARK trainer diagram"></svg>
+    </div>
+
+    <div class="frame-detail" id="frameDetail" aria-live="polite">
+      <div class="fn" id="fdNum">01</div>
+      <div>
+        <h4 id="fdTitle">Branching physical states</h4>
+        <p id="fdBody">Select a module above to read what it does.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MECHANISMS ============ -->
+<section class="sec" id="mechanisms" aria-labelledby="mechTitle">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="kicker"><span class="rule"></span>05 — Mechanisms</p>
+      <h2 class="sec-title" id="mechTitle">Where the efficiency actually <em>comes from</em>.</h2>
+      <p class="sec-lede">Explore how bounded context, token weighting and rollout selection improve efficiency. The context slider illustrates growth; reported metrics come from the experiments.</p>
+    </div>
+
+    <div class="mech" data-reveal>
+      <div class="mech-copy">
+        <p class="mech-k">01 · Context cost</p>
+        <h3>O(1) state, not O(t) history</h3>
+        <p>Naive multi-round reasoning re-sends the entire interaction history, so prompt cost grows with every round. Phycoder compresses the past into a <b>bounded causal state</b>: the model sees two RGB views, proprioception and the last execution receipt — and nothing that grows with <b>t</b>.</p>
+        <div class="stat-strip">
+          <span class="stat">Peak prompt <b>9.4k</b></span>
+          <span class="stat">Budget <b>&lt;14k</b></span>
+          <span class="stat">Overflow <b>0%</b></span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="range">
+          <label for="rounds" class="mech-k" style="color:var(--ink-3)">Rounds</label>
+          <input type="range" id="rounds" min="1" max="30" value="12" aria-describedby="roundsOut">
+          <output id="roundsOut" for="rounds">12</output>
+        </div>
+        <div class="barrow"><span>Full-history context</span><div class="track"><div class="fill a" id="histFill"></div></div><b id="histCost">O(12)</b></div>
+        <div class="barrow"><span>Bounded causal state</span><div class="track"><div class="fill b" id="stateFill"></div></div><b>O(1)</b></div>
+        <p style="margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ink-3)">Schematic growth. Measured peak on real runs: 9.4k tokens.</p>
+      </div>
+    </div>
+
+    <div class="mech rev" data-reveal>
+      <div class="mech-copy">
+        <p class="mech-k">02 · Token budget</p>
+        <h3>Give actions their share of the learning signal</h3>
+        <p>Raw rollouts are <b>86.6% reasoning text and 13.4% action tokens</b>. Uniform token weighting leaves the sparse action tokens with a small share of the learning signal. SPARK re-weights the contribution of thought and action tokens to <b>50 / 50</b>, giving both parts equal aggregate token weight.</p>
+        <div class="stat-strip">
+          <span class="stat">Raw ratio <b>86.6 / 13.4</b></span>
+          <span class="stat">Weighted <b>50 / 50</b></span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="stack" id="ratioStack" aria-hidden="true">
+          <div class="th" id="thSeg" style="width:86.6%">86.6</div>
+          <div class="ac" id="acSeg" style="width:13.4%">13.4</div>
+        </div>
+        <div class="stack-note"><span id="rsLeft">Raw token share</span><span id="rsRight">Thought / action</span></div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap">
+          <button class="btn-mini" id="ratioBtn" aria-pressed="false">Apply SPARK 50/50 weighting</button>
+          <span style="font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ink-3)" id="ratioCap">Contribution to the training signal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mech" data-reveal>
+      <div class="mech-copy">
+        <p class="mech-k">03 · Learner throughput</p>
+        <h3>More updates per hour, more long tasks admitted</h3>
+        <p><b>Clean-tail gating</b> selects efficient successful continuations while retaining sole breakthrough wins, delivering <b>2.17× learner update throughput</b> at 54% of the active backward-token load. Separately, <b>dispatch-ordered admission</b> raises long-horizon task intake from <b>43.6% to 68.7%</b>.</p>
+        <div class="stat-strip">
+          <span class="stat">Throughput <b>2.17×</b></span>
+          <span class="stat">Long tasks <b>43.6 → 68.7</b></span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="barrow"><span>Learner throughput</span><div class="track"><div class="fill a" data-w="46.082949"></div></div><b>1.00×</b></div>
+        <div class="barrow"><span>With SPARK</span><div class="track"><div class="fill b" data-w="100"></div></div><b>2.17×</b></div>
+        <div class="barrow" style="margin-top:22px"><span>Long-task admission, before</span><div class="track"><div class="fill a" data-w="43.6"></div></div><b>43.6%</b></div>
+        <div class="barrow"><span>Long-task admission, after</span><div class="track"><div class="fill b" data-w="68.7"></div></div><b>68.7%</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="sec" id="results" aria-labelledby="resultsTitle">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="kicker"><span class="rule"></span>06 — Benchmarks</p>
+      <h2 class="sec-title" id="resultsTitle">Stronger on average, and stronger where it has never <em>been</em>.</h2>
+      <p class="sec-lede">All four LIBERO suites, then 1,080 held-out out-of-distribution episodes with zero evaluation faults. Compare each suite and all seven perturbation axes, including Camera and Language where PEAR scores higher.</p>
+    </div>
+
+    <div class="bench-cols">
+      <div data-reveal>
+        <div class="bench-h"><span>LIBERO — in-distribution suites</span><span>Phycoder / PEAR</span></div>
+        <div id="suiteBars"></div>
+        <div class="legend"><span><i style="background:var(--sig)"></i>Phycoder</span><span><i style="background:var(--pear)"></i>PEAR</span></div>
+      </div>
+      <div data-reveal>
+        <div class="bench-h"><span>LIBERO-Plus — 7 OOD axes</span><span>Phycoder / PEAR</span></div>
+        <div id="oodBars"></div>
+        <div class="legend"><span><i style="background:var(--sig)"></i>Phycoder</span><span><i style="background:var(--pear)"></i>PEAR</span></div>
+        <div class="bench-foot">
+          <span class="chip solid">Plus 72.5 vs 62.2</span>
+          <span class="chip">Pro 62.4 vs 62.1</span>
+          <span class="chip">1,080 held-out OOD episodes</span>
+          <span class="chip">0 evaluation faults</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap benchmark-detail" id="benchmarkDetail" role="status" aria-live="polite">Select a benchmark row to inspect its success-rate difference.</div>
+
+<!-- ============ REASONING ============ -->
+<section class="sec" id="reasoning" aria-labelledby="reasonTitle" style="background:var(--paper-2);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="kicker"><span class="rule"></span>07 — Adaptive reasoning</p>
+      <h2 class="sec-title" id="reasonTitle">Reasoning that adapts to the <em>task</em>.</h2>
+      <p class="sec-lede">Reasoning length is not fixed and not distilled away. A clean single-round decision costs a median of 801 tokens. A recovery turn costs 1,890. Cumulative reasoning across a multi-round episode reaches 11,600 — a 14.5× span between the cheapest and most expensive regime.</p>
+    </div>
+    <div class="reason">
+      <div data-reveal>
+        <button class="rbtn is-on" data-regime="0" aria-pressed="true"><span>Single-round decision</span><b>801 tok</b></button>
+        <button class="rbtn" data-regime="1" aria-pressed="false"><span>Recovery turn</span><b>1,890 tok</b></button>
+        <button class="rbtn" data-regime="2" aria-pressed="false"><span>Multi-round episode, cumulative</span><b>11,600 tok</b></button>
+        <p class="span-note"><span aria-hidden="true">↔</span> 14.5× span</p>
+      </div>
+      <div class="scale" data-reveal>
+        <div class="scale-track" id="scaleTrack" role="img" aria-label="Linear scale: 801 tokens per single-round decision, 1890 per recovery turn, and 11600 cumulative per multi-round episode">
+          <div class="scale-bar" id="bar0" style="height:12%"></div>
+          <div class="scale-bar" id="bar1" style="height:24%"></div>
+          <div class="scale-bar on" id="bar2" style="height:100%"></div>
+        </div>
+        <div class="scale-x"><span>0 tok</span><span>reasoning tokens · linear scale</span><span>11.6k</span></div>
+        <p style="margin-top:16px;font-size:13.5px;color:var(--ink-2);line-height:1.65;max-width:52ch" id="reasonCap">Cumulative tokens across a multi-round episode, including every recovery turn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WARM START ============ -->
+<section class="sec warm" id="warmstart" aria-labelledby="warmTitle">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="warm-tag"><span aria-hidden="true">⌁</span> Separate experiment — warm-start extension</span>
+      <h2 class="sec-title" id="warmTitle">Continue improving, retain the <em>foundation</em>.</h2>
+      <p class="sec-lede">In a separate warm-start experiment, 30 continued SPARK updates improve robot performance while retaining general capabilities.</p>
+    </div>
+    <div class="warm-grid" data-reveal>
+      <div><span>Standard LIBERO after 30 continued updates</span><b><span class="num" data-count="81.35" data-dec="2">81.35</span><em>%</em></b><small>warm-start extension</small></div>
+      <div><span>LIBERO Pro, warm-start</span><b><span class="num" data-count="72.34" data-dec="2">72.34</span><em>%</em></b><small>held-out OOD</small></div>
+      <div><span>General benchmark mean, 9 benchmarks</span><b><span class="num" data-count="81.12" data-dec="2">81.12</span><em>%</em></b><small>from 80.84 — +0.28 pp</small></div>
+      <div><span>TwoArmLift</span><b><span class="num" data-count="90" data-dec="0">90</span><em>%</em></b><small>from 15% before continued training</small></div>
+    </div>
+    <p class="warm-explain" data-reveal>The nine-benchmark general-capability mean moves from 80.84 to 81.12 (<b>+0.28 pp</b>) alongside stronger robotic performance, measuring continued adaptation from the warm-start checkpoint.</p>
+  </div>
+</section>
+
+<!-- ============ AUTHORS ============ -->
+<section class="sec" id="authors" aria-labelledby="authorsTitle">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="kicker"><span class="rule"></span>08 — Authors &amp; citation</p>
+      <h2 class="sec-title" id="authorsTitle">Twenty-three authors, four <em>affiliations</em>.</h2>
+      <p class="sec-lede" style="max-width:64ch">Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use. Working paper, 2026.</p>
+    </div>
+
+    <ol class="auth-list" id="authList" data-reveal></ol>
+
+    <div class="affil" id="affilList" data-reveal></div>
+    <p class="notes" data-reveal>* Equal contribution. &nbsp;† Corresponding author.</p>
+
+    <div class="cite" data-reveal>
+      <div class="cite-h">
+        <h3>Citation</h3>
+        <button class="btn-mini" id="copyBtn">Copy citation</button>
+      </div>
+      <p id="citeText">Liu, X., Zhang, H., Zheng, Z., Wang, Z., Li, Z., Xu, J., Du, Y., Fang, J., Zhang, X., Tang, R., Jiang, W., Zhang, Z., Wen, C., Zhang, X., Chen, Z., Wang, L., Qin, L., Ma, Y., Zhang, S., Xu, F., Wu, W., Gao, C., &amp; Li, Y. (2026). Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use. Working paper.</p>
+      <div class="links">
+        <a class="btn btn-solid" href="assets/phycoder-paper.pdf">Paper (PDF) <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href="https://github.com/manifoldai-research/phycoder" rel="noopener">Website source <span aria-hidden="true">↗</span></a>
+      </div>
+      <p style="margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--ink-3);line-height:1.8">Explore the source of this interactive website on GitHub.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Phycoder · SPARK · Efficient reinforcement learning for physical intelligence</p>
+    <p>Working paper 2026 · <a href="assets/phycoder-paper.pdf">PDF</a> · <a href="https://github.com/manifoldai-research/phycoder" rel="noopener">Source</a> · <a href="#top">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<noscript>
+  <div style="padding:14px var(--gut);background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-align:center">Interactive footage, charts and the framework diagram need JavaScript. All headline figures are stated in the page text.</div>
+</noscript>
+
+<script>
+(function(){
+  'use strict';
+  var $  = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduce = reduceMQ.matches;
+  var paused = false;
+
+  /* ---------- static fallbacks ---------- */
+  var FALLBACK_RESULTS = {
+    title:"Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use",
+    date:"December 9, 2026",
+    authors:[{name:"Xvyuan Liu",affiliation:"1,*"},{name:"Honglin Zhang",affiliation:"1,*"},{name:"Zhiheng Zheng",affiliation:"1"},{name:"Zhaolu Wang",affiliation:"3"},{name:"Zhuohang Li",affiliation:"1"},{name:"Jingbo Xu",affiliation:"1"},{name:"Yuwei Du",affiliation:"1"},{name:"Jianjie Fang",affiliation:"1"},{name:"Xin Zhang",affiliation:"2"},{name:"Rongze Tang",affiliation:"3"},{name:"Wentao Jiang",affiliation:"4"},{name:"Zinuo Zhang",affiliation:"1"},{name:"Changxi Wen",affiliation:"1"},{name:"Xinchang Zhang",affiliation:"1"},{name:"Zekai Chen",affiliation:"1"},{name:"Lihong Wang",affiliation:"2"},{name:"Liangwei Qin",affiliation:"2"},{name:"Yiping Ma",affiliation:"2"},{name:"Shuohang Zhang",affiliation:"2"},{name:"Fengli Xu",affiliation:"1"},{name:"Wei Wu",affiliation:"2"},{name:"Chen Gao",affiliation:"1,\\textdagger"},{name:"Yong Li",affiliation:"1,\\textdagger"}],
+    affiliations:{"1":"Tsinghua University","2":"Manifold AI","3":"Zhongguancun Academy","4":"Xi’an Jiaotong University"},
+    main:{backbone:"Qwen3.8-27B",tasks:40,base_success:8.1,success:75.0,h100_hours:3100,pear_hours:33000,pear_success:74.4,rounds:2.89,pear_rounds:19.7,overflow:0,prompt_peak:9400,prompt_budget:14000},
+    suites:{names:["Spatial","Object","Goal","Long"],phycoder:[87.5,95,70,47.5],pear:[85.8,97,61.4,53.2]},
+    ood:{episodes:1080,plus_episodes:280,pro_episodes:800,plus:72.5,pear_plus:62.2,pro:62.4,pear_pro:62.1,names:["Initial state","Sensor noise","Background","Object layout","Illumination","Camera","Language"],phycoder:[80,80,77.5,70,70,65,65],pear:[37.9,60,70.8,65.4,69.8,67.5,68.4]},
+    thinking:{one_round:801,recovery:1890,multi_round:11600,span:14.5},
+    mechanisms:{raw_thought:86.6,raw_action:13.4,balanced_action:50,learner_throughput:2.17,long_admission_before:43.6,long_admission_after:68.7,noise_before:2.16,noise_after:0.44},
+    warm_start:{separate_experiment:true,online_updates:30,standard_libero:81.35,pro:72.34,general_before:80.84,general_after:81.12,two_arm_before:15,two_arm_after:90,thought_span:52.1}
+  };
+
+  /* anchors only — no invented intermediate measurements */
+  var FALLBACK_CURVE = {
+    points:[{iteration:0,h100_hours:0,success:8.125,rounds_per_success:7.077},{iteration:99,h100_hours:3069.91,success:75.0,rounds_per_success:2.89}],
+    pear:[{h100_hours:0,success:1.6,update:0},{h100_hours:21764.71,success:64,update:148},{h100_hours:27058.82,success:69.5,update:184},{h100_hours:33088.24,success:74.4,update:225}],
+    normalization:{formula:"normalized H100-equivalent GPU-hours",source:"manuscript"},
+    notes:"Anchor points only; the full 34-checkpoint curve failed to load.",degraded:true
+  };
+
+  function getJSON(path){
+    if(!window.fetch) return Promise.resolve(null);
+    return fetch(path,{cache:'no-cache'}).then(function(r){
+      if(!r.ok) throw new Error(path+' '+r.status);
+      return r.json();
+    }).catch(function(){ return null; });
+  }
+
+  /* ---------- formatting ---------- */
+  function fmt(n,d){
+    if(n==null||isNaN(n)) return '—';
+    var s = Number(n).toFixed(d==null?0:d);
+    var p = s.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return p.join('.');
+  }
+  function kfmt(n){
+    if(n==null) return '—';
+    return n>=1000 ? (n/1000).toFixed(1)+'k' : String(Math.round(n));
+  }
+
+  /* ---------- global pause ---------- */
+  function setPaused(v){
+    paused = !!v;
+    document.documentElement.classList.toggle('is-paused', paused);
+    if(paused){ $$('.r-init').forEach(function(el){el.classList.remove('r-init');el.classList.add('r-in');}); $$('#chart .trace').forEach(function(el){el.style.transition='none';el.style.strokeDashoffset='0';}); }
+    var pb = $('#pauseBtn'), fb = $('#flowBtn');
+    if(pb){
+      pb.setAttribute('aria-pressed', paused ? 'true':'false');
+      pb.querySelector('.lbl').textContent = paused ? 'Resume motion' : 'Pause motion';
+    }
+    if(fb){
+      fb.setAttribute('aria-pressed', paused ? 'true':'false');
+      fb.textContent = paused ? 'Resume flow' : 'Pause flow';
+    }
+    var reel = $('#heroReel');
+    if(reel){
+      if(paused){ reel.pause(); }
+      else if(!reduce && reel.getBoundingClientRect().bottom>0 && reel.getBoundingClientRect().top<innerHeight){ var pr = reel.play(); if(pr && pr.catch) pr.catch(function(){}); }
+    }
+    $$('video').forEach(function(v){ if(paused) v.pause(); });
+  }
+  var pauseBtn = $('#pauseBtn');
+  if(pauseBtn) pauseBtn.addEventListener('click', function(){ setPaused(!paused); });
+  var flowBtn = $('#flowBtn');
+  if(flowBtn) flowBtn.addEventListener('click', function(){ setPaused(!paused); });
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ $$('video').forEach(function(v){ v.pause(); }); }
+    else if(!paused && !reduce){ var r=$('#heroReel'); if(r && r.getBoundingClientRect().bottom>0 && r.getBoundingClientRect().top<innerHeight){ var p=r.play(); if(p&&p.catch) p.catch(function(){}); } }
+  });
+
+  /* ---------- nav ---------- */
+  var nav = $('#nav'), burger = $('#burger'), navLinks = $('#navLinks');
+  if(burger){
+    burger.addEventListener('click', function(){
+      var open = burger.getAttribute('aria-expanded')==='true';
+      burger.setAttribute('aria-expanded', open?'false':'true');
+      navLinks.classList.toggle('open', !open);
+    });
+  }
+  $$('#navLinks a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.classList.remove('open');
+      if(burger) burger.setAttribute('aria-expanded','false');
+    });
+  });
+  var progressBar = $('#progressBar');
+  var lastScroll = -1;
+  function onScroll(){
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    if(y===lastScroll) return;
+    lastScroll = y;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if(progressBar) progressBar.style.width = (h>0 ? (y/h*100) : 0) + '%';
+    if(nav) nav.classList.toggle('is-scrolled', y > 12);
+  }
+  window.addEventListener('scroll', function(){
+    if(window.requestAnimationFrame) requestAnimationFrame(onScroll); else onScroll();
+  }, {passive:true});
+  onScroll();
+
+  var navMap = {};
+  $$('#navLinks a').forEach(function(a){ navMap[a.getAttribute('href').slice(1)] = a; });
+  if('IntersectionObserver' in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = navMap[e.target.id];
+        if(!a) return;
+        if(e.isIntersecting){
+          $$('#navLinks a').forEach(function(x){ x.classList.remove('is-active'); });
+          a.classList.add('is-active');
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    ['footage','evidence','framework','mechanisms','results','authors'].forEach(function(id){
+      var el = document.getElementById(id); if(el) spy.observe(el);
+    });
+  }
+
+  /* ---------- reveals + count-ups ---------- */
+  function countUp(el){
+    var to = parseFloat(el.getAttribute('data-count'));
+    var dec = parseInt(el.getAttribute('data-dec')||'0',10);
+    if(isNaN(to)) return;
+    if(reduce || paused){ el.textContent = to.toFixed(dec); return; }
+    var t0 = null, dur = 1100;
+    function step(ts){
+      if(paused){ el.textContent = to.toFixed(dec); return; }
+      if(t0===null) t0 = ts;
+      var p = Math.min(1,(ts-t0)/dur);
+      var e = 1 - Math.pow(1-p, 3);
+      el.textContent = (to*e).toFixed(dec);
+      if(p<1) requestAnimationFrame(step);
+      else el.textContent = to.toFixed(dec);
+    }
+    requestAnimationFrame(step);
+  }
+  var counted = new WeakSet();
+  function initReveal(){
+    var els = $$('[data-reveal]');
+    if(reduce || !('IntersectionObserver' in window)){
+      els.forEach(function(el){ el.classList.add('r-in'); });
+      $$('[data-count]').forEach(function(el){ if(!counted.has(el)){ counted.add(el); countUp(el); } });
+      return;
+    }
+    els.forEach(function(el){ el.classList.add('r-init'); });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('r-in');
+          e.target.classList.remove('r-init');
+          $$('[data-count]',e.target).forEach(function(el){ if(!counted.has(el)){ counted.add(el); countUp(el); } });
+          io.unobserve(e.target);
+        }
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+    els.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){
+      els.forEach(function(el){
+        if(el.classList.contains('r-init') && el.getBoundingClientRect().top < window.innerHeight*1.2){
+          el.classList.add('r-in'); el.classList.remove('r-init');
+          $$('[data-count]',el).forEach(function(el2){ if(!counted.has(el2)){ counted.add(el2); countUp(el2); } });
+        }
+      });
+    },1400);
+  }
+
+  /* ---------- bar fills (on view) ---------- */
+  function initBars(){
+    var bars = $$('.fill[data-w]');
+    var reset = function(){ bars.forEach(function(b){ b.style.width='0%'; }); };
+    reset();
+    if(!('IntersectionObserver' in window)){ bars.forEach(function(b){ b.style.width = b.getAttribute('data-w')+'%'; }); return; }
+    var bo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var w = e.target.getAttribute('data-w');
+          e.target.style.width = Math.min(100, parseFloat(w)) + '%';
+          if(parseFloat(w) > 100) e.target.style.width = '100%';
+          bo.unobserve(e.target);
+        }
+      });
+    },{threshold:0.4});
+    bars.forEach(function(b){ bo.observe(b); });
+  }
+
+  /* ---------- authors ---------- */
+  function renderAuthors(R){
+    var list = $('#authList'), aff = $('#affilList');
+    if(!list || !R) return;
+    var html = '';
+    R.authors.forEach(function(a,i){
+      var codes = (a.affiliation||'').split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+      var num = codes.filter(function(c){ return /^\d+$/.test(c); }).join(',');
+      var marks = codes.filter(function(c){ return c.indexOf('*')>-1 || c.toLowerCase().indexOf('dagger')>-1; })
+        .map(function(c){ return c.indexOf('*')>-1 ? '*' : '†'; }).join('');
+      html += '<li class="auth"><span class="auth-num">'+String(i+1).padStart(2,'0')+'</span><span>'+a.name+
+        (num?'<sup>'+num+'</sup>':'')+(marks?'<sup>'+marks+'</sup>':'')+'</span></li>';
+    });
+    list.innerHTML = html;
+    if(aff){
+      aff.innerHTML = Object.keys(R.affiliations).sort().map(function(k){
+        return '<div><span>'+k+'</span>'+R.affiliations[k]+'</div>';
+      }).join('');
+    }
+    var names = R.authors.map(function(a){ return a.name; });
+    var cite = names.slice(0,20).map(function(n){
+      var parts = n.split(' ');
+      return parts[parts.length-1]+', '+parts.slice(0,-1).map(function(p){ return p[0]+'.'; }).join(' ');
+    }).join(', ')+', et al. (2026). Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use. Working paper.';
+    var citeEl = $('#citeText'); if(citeEl) citeEl.textContent = cite;
+    var copyBtn = $('#copyBtn');
+    if(copyBtn){
+      copyBtn.addEventListener('click', function(){
+        var txt = $('#citeText').textContent;
+        var done = function(){ copyBtn.textContent = 'Copied'; setTimeout(function(){ copyBtn.textContent='Copy citation'; },1800); };
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(done).catch(function(){copyBtn.textContent='Select citation to copy';});
+        } else {
+          var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+          ta.select();var copied=false;try{copied=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);if(copied)done();else copyBtn.textContent='Select citation to copy';
+        }
+      });
+    }
+  }
+
+  /* ---------- benchmarks ---------- */
+  function benchRow(label, sub, a, b){
+    return '<div class="brow" role="button" tabindex="0" aria-pressed="false" aria-label="'+label+': Phycoder '+a+' percent, PEAR '+b+' percent. Select for difference."> <div class="bl">'+label+(sub?'<small>'+sub+'</small>':'')+'</div>'+
+      '<div class="bbar"><i class="t" data-w="'+(a*10)+'"></i><i class="p" data-w="'+(b*10)+'"></i></div>'+
+      '<div class="bval num">'+a.toFixed(1)+'</div><div class="bval p num">'+b.toFixed(1)+'</div></div>';
+  }
+  function renderBench(R){
+    if(!R || !R.suites) return;
+    var s = R.suites, m = R.main || {};
+    var html = '';
+    if(m.success!=null) html += benchRow('Overall LIBERO','40 tasks, joint from step 0', m.success, m.pear_success!=null?m.pear_success:74.4);
+    s.names.forEach(function(n,i){ html += benchRow(n, '', s.phycoder[i], s.pear[i]); });
+    var sb = $('#suiteBars'); if(sb) sb.innerHTML = html;
+
+    var o = R.ood; if(!o) return;
+    var oh = '';
+    o.names.forEach(function(n,i){ oh += benchRow(n,'', o.phycoder[i], o.pear[i]); });
+    var ob = $('#oodBars'); if(ob) ob.innerHTML = oh;
+    requestAnimationFrame(function(){
+      $$('.bbar i[data-w]').forEach(function(i){ i.style.width = Math.min(100, parseFloat(i.getAttribute('data-w'))/10)+'%'; });
+    });
+  }
+
+  /* ---------- chart ---------- */
+  var CH = { mode:'full', idx:-1, suite:'overall', pts:[], pear:[], suites:[] };
+  var CHART_W = 960, CHART_H = 520, ML = 66, MR = 26, MT = 24, MB = 58;
+
+  function chartFonts(){ return 'font-family="IBM Plex Mono, ui-monospace, monospace"'; }
+
+  function renderChart(){
+    var host = $('#chart');
+    if(!host) return;
+    var zoom = CH.mode === 'zoom';
+    var xMax = zoom ? 3300 : 34000;
+    CHART_W = Math.max(300,Math.min(1100,host.clientWidth || 960));
+    CHART_H = CHART_W < 600 ? 380 : 520; ML = 44; MR = 24; MT = 32; MB = 58;
+    var yMax = 100;
+    var px = function(v){ return ML + (v/xMax)*(CHART_W-ML-MR); };
+    var py = function(v){ return CHART_H-MB - (v/yMax)*(CHART_H-MT-MB); };
+    var pts = CH.pts || [];
+    var key = CH.suite;
+    var valOf = function(p){
+      if(key==='overall') return p.success;
+      return (p.suite_success && p.suite_success[key]!=null) ? p.suite_success[key] : null;
+    };
+
+    var s = '<svg viewBox="0 0 '+CHART_W+' '+CHART_H+'" role="presentation">';
+    s += '<defs><linearGradient id="garea" x1="0" y1="0" x2="0" y2="1">'+
+         '<stop offset="0%" stop-color="#c9380f" stop-opacity=".18"/>'+
+         '<stop offset="100%" stop-color="#c9380f" stop-opacity="0"/></linearGradient></defs>';
+
+    if(!zoom){
+      s += '<rect class="band" x="'+px(0)+'" y="'+MT+'" width="'+(px(3300)-px(0))+'" height="'+(CHART_H-MT-MB)+'"/>';
+    }
+
+    [0,20,40,60,80,100].forEach(function(v){
+      s += '<line class="grid" x1="'+ML+'" y1="'+py(v)+'" x2="'+(CHART_W-MR)+'" y2="'+py(v)+'"/>';
+      s += '<text x="'+(ML-10)+'" y="'+(py(v)+3.5)+'" text-anchor="end">'+v+'</text>';
+    });
+    var xt = zoom ? [0,800,1600,2400,3200] : [0,8000,16000,24000,32000];
+    xt.forEach(function(v){
+      s += '<line class="ax" x1="'+px(v)+'" y1="'+(CHART_H-MB)+'" x2="'+px(v)+'" y2="'+(CHART_H-MB+5)+'"/>';
+      s += '<text x="'+px(v)+'" y="'+(CHART_H-MB+19)+'" text-anchor="middle">'+(v>=1000?(v/1000)+'k':v)+'</text>';
+    });
+    s += '<line class="ax" x1="'+ML+'" y1="'+(CHART_H-MB)+'" x2="'+(CHART_W-MR)+'" y2="'+(CHART_H-MB)+'"/>';
+    s += '<text x="'+((CHART_W-MR+ML)/2)+'" y="'+(CHART_H-14)+'" text-anchor="middle">normalized H100 GPU-hours</text>';
+    s += '<text x="'+(ML-10)+'" y="'+(MT-6)+'" text-anchor="end">%</text>';
+
+    // PEAR published milestones
+    if(!zoom && key==='overall' && CH.pear && CH.pear.length){
+      var d = '';
+      CH.pear.forEach(function(p){
+        d += (d?'L':'M')+px(p.h100_hours).toFixed(1)+' '+py(p.success).toFixed(1)+' ';
+      });
+      s += '<path class="pear-line" d="'+d+'"/>';
+      CH.pear.forEach(function(p){
+        s += '<rect class="pear-pt" x="'+(px(p.h100_hours)-3.6)+'" y="'+(py(p.success)-3.6)+'" width="7.2" height="7.2"/>';
+      });
+      var last = CH.pear[CH.pear.length-1];
+      s += '<text class="pear-lb" x="'+(px(last.h100_hours)-6)+'" y="'+(py(last.success)-11)+'" text-anchor="end">PEAR '+
+           last.success.toFixed(1)+'% @ 33.1k h</text>';
+      if(CHART_W>600) s += '<text class="pear-lb" x="'+(px(CH.pear[1].h100_hours)+8)+'" y="'+(py(CH.pear[1].success)-8)+'">64.0% @ 21.8k h</text>';
+    } else if(zoom && key==='overall' && CH.pear && CH.pear.length){
+      s += '<circle class="pear-pt" cx="'+px(0)+'" cy="'+py(CH.pear[0].success)+'" r="3.6"/>';
+      s += '<text class="pear-lb" x="'+(px(0)+10)+'" y="'+(py(CH.pear[0].success)-8)+'">PEAR start 1.6%</text>';
+    }
+
+    // Phycoder trace
+    var d2 = '', ok = 0;
+    pts.forEach(function(p){
+      var v = valOf(p);
+      if(v==null) return;
+      d2 += (ok++ ? 'L':'M') + px(p.h100_hours).toFixed(1) + ' ' + py(v).toFixed(1) + ' ';
+    });
+    if(ok>1){
+      s += '<path d="'+d2+'L'+px(pts[pts.length-1].h100_hours).toFixed(1)+' '+(CHART_H-MB)+' L'+px(0)+' '+(CHART_H-MB)+' Z" fill="url(#garea)" stroke="none"/>';
+      s += '<path class="trace" d="'+d2+'"/>';
+    }
+    pts.forEach(function(p){
+      var v = valOf(p);
+      if(v==null) return;
+      s += '<circle class="dot" cx="'+px(p.h100_hours).toFixed(1)+'" cy="'+py(v).toFixed(1)+'" r="2.8"/>';
+    });
+
+    // zoom inset inside full view
+    if(!zoom){
+      var iw = CHART_W < 600 ? 170 : 320, ih = CHART_W < 600 ? 115 : 165, ix = CHART_W-iw-MR-8, iy = CHART_H-MB-ih-12;
+      CH.inset = {x:ix,y:iy,w:iw,h:ih};
+      s += '<rect class="inset-bg" x="'+ix+'" y="'+iy+'" width="'+iw+'" height="'+ih+'" rx="4"/>';
+      s += '<text class="inset-lb" x="'+(ix+10)+'" y="'+(iy+16)+'">close-up · 0–3.1k h →</text>';
+      var ipx = function(v){ return ix + 14 + (v/3300)*(iw-28); };
+      var ipy = function(v){ return iy + ih - 20 - (v/100)*(ih-48); };
+      var d3 = '', o3 = 0;
+      pts.forEach(function(p){
+        var v = valOf(p); if(v==null) return;
+        d3 += (o3++ ? 'L':'M') + ipx(p.h100_hours).toFixed(1) + ' ' + ipy(v).toFixed(1) + ' ';
+      });
+      if(o3>1) s += '<path d="'+d3+'" fill="none" stroke="#c9380f" stroke-width="1.7" stroke-linejoin="round"/>';
+      s += '<line x1="'+ix+'" y1="'+(iy+ih)+'" x2="'+(ix+iw)+'" y2="'+(iy+ih)+'" stroke="rgba(17,17,16,.28)" stroke-width="1"/>';
+      s += '<text class="inset-lb" x="'+ix+'" y="'+(iy+ih+12)+'">0</text>';
+      s += '<text class="inset-lb" x="'+(ix+iw)+'" y="'+(iy+ih+12)+'" text-anchor="end">3.3k h</text>';
+    }
+
+    if(zoom) CH.inset=null;
+    s += '<g id="marker"></g>'; 
+    s += '</svg>';
+    host.innerHTML = s;
+
+    var maxIdx = pts.length-1;
+    host.setAttribute('aria-valuemax', String(maxIdx));
+    if(CH.idx < 0 || CH.idx > maxIdx) CH.idx = maxIdx;
+    host.setAttribute('aria-valuenow', String(CH.idx));
+    updateMarker();
+  }
+
+  function updateMarker(){
+    var host = $('#chart'); if(!host) return;
+    var g = $('#marker'); if(!g) return;
+    var pts = CH.pts || [];
+    if(!pts.length) return;
+    var zoom = CH.mode==='zoom';
+    var xMax = zoom ? 3300 : 34000;
+    var px = function(v){ return ML + (v/xMax)*(CHART_W-ML-MR); };
+    var py = function(v){ return CHART_H-MB - (v/100)*(CHART_H-MT-MB); };
+    var p = pts[Math.max(0,Math.min(pts.length-1, CH.idx))];
+    if(!p) return;
+    var key = CH.suite;
+    var v = key==='overall' ? p.success : (p.suite_success ? p.suite_success[key] : null);
+    if(v==null) v = p.success;
+    var x = px(p.h100_hours), y = py(v);
+    g.innerHTML = '<line class="hoverline" x1="'+x+'" y1="'+MT+'" x2="'+x+'" y2="'+(CHART_H-MB)+'"/>'+
+                  '<circle class="hdot" cx="'+x+'" cy="'+y+'" r="4.6"/>'+
+                  '<text x="'+(x+(x>CHART_W*.65?-10:10))+'" y="'+Math.max(15,y-12)+'" text-anchor="'+(x>CHART_W*.65?'end':'start')+'" fill="#111110" font-size="11">'+v.toFixed(1)+'%</text>';
+    if(CH.inset){var z=CH.inset,zx=z.x+14+p.h100_hours/3300*(z.w-28),zy=z.y+z.h-20-v/100*(z.h-48);g.innerHTML+='<circle class="hdot" cx="'+zx+'" cy="'+zy+'" r="3.4"/>';}
+    var roI = $('#roIter'), roH = $('#roHours'), roS = $('#roSucc'), roR = $('#roRounds');
+    if(roI) roI.innerHTML = (p.iteration!=null?p.iteration:'—')+' <em>iter</em>';
+    if(roH) roH.textContent = fmt(p.h100_hours, p.h100_hours<100?2:1);
+    if(roS) roS.innerHTML = v.toFixed(1)+'<em>%</em>';
+    if(roR) roR.innerHTML = (p.rounds_per_success!=null?p.rounds_per_success.toFixed(2):'—');
+    host.setAttribute('aria-valuenow', String(CH.idx));
+    host.setAttribute('aria-valuetext','Iteration '+(p.iteration!=null?p.iteration:'unknown')+', '+
+      fmt(p.h100_hours,0)+' normalized H100 hours, success '+v.toFixed(1)+' percent');
+  }
+
+  function stepIndex(delta){
+    var n = (CH.pts||[]).length; if(!n) return;
+    CH.idx = Math.max(0, Math.min(n-1, CH.idx + delta));
+    updateMarker();
+  }
+
+  function replayTrace(){
+    var p = document.querySelector('#chart .trace');
+    if(!p || !p.getTotalLength) return;
+    if(reduce || paused){ return; }
+    var len = p.getTotalLength();
+    p.style.transition = 'none';
+    p.style.strokeDasharray = len + ' ' + len;
+    p.style.strokeDashoffset = len;
+    requestAnimationFrame(function(){
+      p.style.transition = 'stroke-dashoffset 1900ms cubic-bezier(.22,.8,.2,1)';
+      p.style.strokeDashoffset = '0';
+    });
+    setTimeout(function(){
+      p.style.transition = 'none';
+      p.style.strokeDasharray = 'none';
+      p.style.strokeDashoffset = '0';
+    }, 2050);
+  }
+
+  function initChart(){
+    var host = $('#chart'); if(!host) return;
+    $$('[data-mode]').forEach(function(b){
+      b.addEventListener('click', function(){
+        $$('[data-mode]').forEach(function(x){ x.classList.remove('is-on'); x.setAttribute('aria-pressed','false'); });
+        b.classList.add('is-on'); b.setAttribute('aria-pressed','true');
+        CH.mode = b.getAttribute('data-mode');
+        renderChart();
+        if(!reduce) replayTrace();
+      });
+    });
+    var rb = $('#replayBtn');
+    if(rb) rb.addEventListener('click', function(){ renderChart(); replayTrace(); });
+
+    host.addEventListener('pointermove', function(e){
+      var r = host.getBoundingClientRect();
+      var vx = (e.clientX - r.left) / r.width * CHART_W;
+      var zoom = CH.mode==='zoom';
+      var xMax = zoom ? 3300 : 34000;
+      var hours = (vx - ML)/(CHART_W-ML-MR) * xMax;
+      var vy=(e.clientY-r.top)/r.height*CHART_H, inset=CH.inset;
+      if(inset && vx>=inset.x && vx<=inset.x+inset.w && vy>=inset.y && vy<=inset.y+inset.h) hours=(vx-inset.x-14)/(inset.w-28)*3300;
+      var pts = CH.pts || [];
+      var best = 0, bd = Infinity;
+      for(var i=0;i<pts.length;i++){
+        var d = Math.abs(pts[i].h100_hours - hours);
+        if(d<bd){ bd = d; best = i; }
+      }
+      if(best !== CH.idx){ CH.idx = best; updateMarker(); }
+    }, {passive:true});
+
+    var resizeTimer;window.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(renderChart,100);});
+    host.addEventListener('pointerdown',function(e){host.dispatchEvent(new PointerEvent('pointermove',{clientX:e.clientX,clientY:e.clientY}));});
+    host.addEventListener('keydown', function(e){
+      var k = e.key;
+      if(k==='ArrowRight'||k==='ArrowUp'){ e.preventDefault(); stepIndex(1); }
+      else if(k==='ArrowLeft'||k==='ArrowDown'){ e.preventDefault(); stepIndex(-1); }
+      else if(k==='Home'){ e.preventDefault(); CH.idx = 0; updateMarker(); }
+      else if(k==='End'){ e.preventDefault(); CH.idx = (CH.pts||[]).length-1; updateMarker(); }
+    });
+  }
+
+  function renderSuiteSeg(){
+    var seg = $('#suiteSeg'); if(!seg) return;
+    var pts = CH.pts || [];
+    var opts = [{k:'overall',t:'Overall'}];
+    if(pts.length && pts[0].suite_success){
+      var map = {libero_spatial:'Spatial', libero_object:'Object', libero_goal:'Goal', libero_10:'Long'};
+      Object.keys(map).forEach(function(k){ if(pts[0].suite_success[k]!=null) opts.push({k:k,t:map[k]}); });
+    }
+    if(opts.length<2){ seg.innerHTML = ''; seg.style.display='none'; return; }
+    seg.innerHTML = opts.map(function(o){
+      return '<button class="seg-btn'+(o.k===CH.suite?' is-on':'')+'" data-suite="'+o.k+'" aria-pressed="'+(o.k===CH.suite?'true':'false')+'">'+o.t+'</button>';
+    }).join('');
+    $$('[data-suite]', seg).forEach(function(b){
+      b.addEventListener('click', function(){
+        $$('[data-suite]', seg).forEach(function(x){ x.classList.remove('is-on');x.setAttribute('aria-pressed','false'); });
+        b.classList.add('is-on');
+        CH.suite = b.getAttribute('data-suite');b.setAttribute('aria-pressed','true');
+        renderChart();
+      });
+    });
+  }
+
+  function setCurve(curve){
+    if(curve && curve.points && curve.points.length){
+      CH.pts = curve.points.slice();
+      CH.pear = (curve.pear && curve.pear.length) ? curve.pear : FALLBACK_CURVE.pear;
+      if(curve.normalization && curve.normalization.formula){
+        var mb = $('#methodsBody');
+        if(mb) mb.innerHTML = '<p><b>Evaluation.</b> Phycoder uses a fixed held-out, equal-suite macro evaluation across all 40 LIBERO tasks, trained jointly from step 0. PEAR values are its published standard-evaluation milestones; the evaluation protocols differ. Individual suite views show Phycoder checkpoints only.</p><p><b>Compute.</b> Phycoder training-ledger A800 GPU-hours are converted using dense BF16 throughput: <code>A800 GPU-h × 312 / 989.4</code> = H100-SXM-equivalent GPU-hours. The iteration-99 total is 3,069.9 hours (rounded to 3.1k in the paper). PEAR milestones use its published GPU-hour scaling (50,000 × update / 340), with the final milestone rounded to 33k in the paper. <a href="https://resources.nvidia.com/en-us-hopper-architecture/nvidia-h100-tensor-c" target="_blank" rel="noopener">Hardware normalization source ↗</a></p><p><b>Reading the plot.</b> Markers are recorded checkpoints; connecting lines are visual guides. Non-monotonic dips are retained. Interaction rounds are decision counts per successful episode, not wall-clock speed.</p>';
+
+      }
+    } else {
+      CH.pts = FALLBACK_CURVE.points.slice();
+      CH.pear = FALLBACK_CURVE.pear;
+    }
+    CH.idx = CH.pts.length-1;
+    renderSuiteSeg();
+    renderChart();
+  }
+
+  /* ---------- media theater ---------- */
+  var MEDIA = { real:[], sim:[] };
+  var THEATER = { tab:'real', id:null };
+
+  function fmtDur(d){
+    if(d==null) return '';
+    if(typeof d === 'string') return d;
+    return d + ' s';
+  }
+
+  function renderTheater(){
+    var list = $('#taskList'), note = $('#railNote');
+    if(!list) return;
+    var items = MEDIA[THEATER.tab] || [];
+    if(!items.length){
+      list.innerHTML = '';
+      if(THEATER.tab==='sim'){
+        list.innerHTML = '<li><div class="empty-note">No simulator replays are available yet. The manifest ships them as recorded RoboLab camera-observation sequences — sampled decision-time observations, not continuous frame-rate recordings. </div></li>';
+        if(note) note.innerHTML = '<b>Manifest</b> assets/media.json · sim: 0 entries';
+      } else {
+        list.innerHTML = '<li><div class="empty-note">The media manifest could not be loaded. Recorded clips ship alongside this page and are listed in <b>assets/media.json</b>: tic-tac-toe (25 s), 4×4 Sudoku (35 s), sliding puzzle (37 s), painting (60 s).</div></li>';
+        if(note) note.innerHTML = '<b>Manifest</b> assets/media.json · unavailable';
+      }
+      setStage(null);
+      return;
+    }
+    if(note){
+      note.textContent = MEDIA.real.length+' physical clips · '+MEDIA.sim.length+' simulator replays. Select a task to watch.';
+    }
+    list.innerHTML = items.map(function(m,i){
+      return '<li role="presentation">'+
+        '<button class="task-btn" data-id="'+m.id+'" role="option" aria-selected="'+(m.id===THEATER.id?'true':'false')+'">'+
+        '<span class="idx">'+String(i+1).padStart(2,'0')+'</span>'+
+        '<span class="nm">'+m.title+'</span>'+
+        '<span class="du">'+fmtDur(m.duration)+'</span></button></li>';
+    }).join('');
+    $$('.task-btn', list).forEach(function(b){
+      b.addEventListener('click', function(){ selectMedia(b.getAttribute('data-id'), true); });
+    });
+    list.onkeydown = function(e){
+      if(e.key!=='ArrowDown' && e.key!=='ArrowUp') return;
+      e.preventDefault();
+      var btns = $$('.task-btn', list);
+      var i = btns.indexOf(document.activeElement);
+      if(i<0) i = 0;
+      var n = e.key==='ArrowDown' ? Math.min(btns.length-1, i+1) : Math.max(0, i-1);
+      btns[n].focus();
+      btns[n].click();
+    };
+    if(!THEATER.id && items.length) selectMedia(items[0].id, false);
+  }
+
+  function setStage(m){
+    var v = $('#stageVideo'), t = $('#stageTitle'), d = $('#stageDesc'), meta = $('#stageMeta'), tag = $('#stageTag');
+    if(!v) return;
+    if(!m){
+      t.textContent = 'No recording selected';
+      d.textContent = 'Choose a task to load a clip.';
+      if(meta) meta.innerHTML = '';
+      if(tag) tag.hidden = true;
+      return;
+    }
+    var isSim = THEATER.tab === 'sim';
+    if(v.getAttribute('data-src') !== m.src){
+      v.pause();
+      v.setAttribute('data-src', m.src);
+      if(m.poster){ v.setAttribute('poster', m.poster); } else { v.removeAttribute('poster'); }
+      v.setAttribute('src', m.src);
+      v.setAttribute('preload','metadata');
+      v.load();
+    }
+    t.textContent = m.title;
+    d.textContent = m.description || '';
+    var chips = '';
+    if(isSim){
+      chips += '<span class="chip warn">Recorded observation replay</span>';
+      if(m.checkpoint) chips += '<span class="chip">Checkpoint '+m.checkpoint+'</span>';
+      if(m.task) chips += '<span class="chip">Task '+m.task+'</span>';
+      if(m.duration) chips += '<span class="chip">'+fmtDur(m.duration)+'</span>';
+      chips += '<span class="chip">Sampled decision-time observations</span>';
+      if(tag){ tag.hidden = false; tag.textContent = 'Simulator · observation replay'; }
+    } else {
+      chips += '<span class="chip solid">Physical recording</span>';
+      if(m.recording) chips += '<span class="chip">'+m.recording+'</span>';
+      if(m.playback) chips += '<span class="chip">Playback '+m.playback+'</span>';
+      if(m.duration) chips += '<span class="chip">'+fmtDur(m.duration)+'</span>';
+      if(tag){ tag.hidden = false; tag.textContent = 'Real robot · Franka'; }
+    }
+    if(meta) meta.innerHTML = chips;
+    setObservations(isSim?m:null);
+    var provenance=$('#stageProvenance');if(provenance){provenance.hidden=!isSim;$('#provenanceBody').textContent=isSim?(m.provenance||''):'';}
+    var panel = $('#stagePanel');
+    if(panel){
+      panel.setAttribute('aria-labelledby', isSim ? 'tabSim' : 'tabReal');
+      if(isSim){
+        var ex = document.createElement('p');
+        ex.className = 'empty-note';
+        ex.style.marginTop = '12px';
+        ex.textContent = 'External and wrist observations are sampled around recorded actions. Each pair is held for 2 seconds; playback duration is independent of robot execution time.';
+        var old = panel.parentNode.querySelector('.sim-explain');
+        if(old) old.remove();
+        ex.classList.add('sim-explain');
+        panel.parentNode.appendChild(ex);
+      } else {
+        var old2 = panel.parentNode.querySelector('.sim-explain');
+        if(old2) old2.remove();
+      }
+    }
+  }
+
+  function selectMedia(id, play){
+    var items = MEDIA[THEATER.tab] || [];
+    var m = items.filter(function(x){ return String(x.id)===String(id); })[0];
+    if(!m) return;
+    THEATER.id = m.id;
+    $$('.task-btn').forEach(function(b){
+      var on = String(b.getAttribute('data-id'))===String(id);
+      b.setAttribute('aria-selected', on?'true':'false');
+      var li = b.parentNode; if(li) li.removeAttribute('aria-selected');
+    });
+    setStage(m);
+    if(play && !paused){
+      var v = $('#stageVideo');
+      if(v){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+    }
+  }
+
+  function initTabs(){
+    $$('[data-tab]').forEach(function(b){
+      b.addEventListener('click', function(){
+        $$('[data-tab]').forEach(function(x){ x.classList.remove('is-on'); x.setAttribute('aria-selected','false'); });
+        b.classList.add('is-on'); b.setAttribute('aria-selected','true');
+        THEATER.tab = b.getAttribute('data-tab');
+        THEATER.id = null;
+        var v = $('#stageVideo'); if(v) v.pause();
+        renderTheater();
+      });
+    });
+  }
+
+  function pauseOffscreen(){
+    if(!('IntersectionObserver' in window)) return;
+    var vo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting && e.target.tagName==='VIDEO'){ e.target.pause(); }
+      });
+    },{threshold:0.15});
+    $$('video').forEach(function(v){ vo.observe(v); });
+  }
+
+  /* ---------- framework ---------- */
+  var FRAME = {
+    train:[
+      {k:'branch',n:'01',t:'Branching physical states',x:24,y:58,w:172,h:96,
+       d:'Every update forks several futures from the same physical state, so the learner scores sibling outcomes instead of grading one long trajectory end to end.'},
+      {k:'hdp0',n:'02',t:'State-aligned SA-HDPO credit',x:218,y:58,w:172,h:96,
+       d:'All rollouts share the initial state: turn-zero credit is variance-normalized and zero-sum. After branches diverge, failed tails receive zero credit; efficient winning tails receive bounded positive credit. Single-turn groups recover GRPO.'},
+      {k:'weight',n:'03',t:'50 / 50 token weighting',x:412,y:58,w:172,h:96,
+       d:'Raw rollouts are 86.6% reasoning text and 13.4% action tokens. SPARK balances aggregate thought and action-and-memory token weights at 50 / 50 while preserving native reasoning.'},
+      {k:'tail',n:'04',t:'Clean-tail gating',x:606,y:58,w:172,h:96,
+       d:'A Pareto horizon gate selects efficient successful continuations relative to the shortest win in each group. It retains every sole breakthrough win, reduces active backward-token load to 54%, and raises learner throughput 2.17 times.'},
+      {k:'replay',n:'05',t:'Frontier self-replay',x:800,y:58,w:176,h:96,
+       d:'Frontier sampling focuses on tasks with useful success–failure contrasts. When a fresh group entirely fails, one stored win from the same training initial state supplies a matched contrast; old log-probabilities are realigned under current weights.'}
+    ],
+    infer:[
+      {k:'obs',n:'a',t:'Inputs',x:40,y:330,w:270,h:96,
+       d:'Two RGB views, proprioception and the last execution receipt. No demonstrations, no manual curriculum, no privileged state.'},
+      {k:'state',n:'b',t:'Bounded causal state',x:340,y:330,w:270,h:96,
+       d:'The interaction history is compressed into a causal state whose size does not grow with the round index — that is the O(1) that keeps prompts inside budget.'},
+      {k:'think',n:'c',t:'Native reasoning',x:640,y:330,w:270,h:96,
+       d:'Reasoning runs at its native length and is not distilled into a fixed budget: 801 median tokens for a clean decision, longer deliberation across recovery turns and multi-round episodes.'},
+      {k:'chunk',n:'d',t:'6-DoF waypoint chunk',x:640,y:470,w:270,h:96,
+       d:'The model emits a multi-waypoint 6-DoF action chunk expressed in the environment\u2019s own URDF action space — inverse kinematics converts the native-frame targets into joint motion.'},
+      {k:'env',n:'e',t:'Environment',x:340,y:470,w:270,h:96,
+       d:'Actions execute natively on the arm. The execution receipt records exactly what was requested and what actually happened.'},
+      {k:'out',n:'f',t:'Observation + outcome',x:40,y:470,w:270,h:96,
+       d:'A fresh observation and a binary outcome close the loop and seed the next state — and become training signal whenever SPARK is attached.'}
+    ]
+  };
+
+  function wrapText(str,max){
+    var words = String(str).split(' '), out = [], line = '';
+    words.forEach(function(w){
+      if((line + ' ' + w).trim().length > max){ if(line) out.push(line); line = w; }
+      else { line = (line + ' ' + w).trim(); }
+    });
+    if(line) out.push(line);
+    return out;
+  }
+
+  function buildFrame(){
+    var svg = $('#frameSvg'); if(!svg) return;
+    var out = '';
+    out += '<defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'+
+           '<path d="M0 0 L10 5 L0 10 z" fill="rgba(243,240,231,.5)"/></marker></defs>';
+
+    out += '<text class="band-lb" x="24" y="30">SPARK — trainer &middot; one update</text>';
+    out += '<g class="band band-train">';
+    FRAME.train.forEach(function(m){
+      out += '<g class="mod" tabindex="0" role="button" aria-label="'+m.t+' — show description" data-k="'+m.k+'">'+
+             '<rect x="'+m.x+'" y="'+m.y+'" width="'+m.w+'" height="'+m.h+'" rx="5"/>';
+      var tl = wrapText(m.t, 23);
+      tl.forEach(function(line,i){
+        out += '<text class="mt" x="'+(m.x+12)+'" y="'+(m.y+22+i*14)+'">'+line+'</text>';
+      });
+      out += '<text x="'+(m.x+12)+'" y="'+(m.y+m.h-11)+'" fill="rgba(243,240,231,.35)" font-size="9">'+m.n+'</text>';
+      out += '</g>';
+    });
+    out += '</g>';
+    for(var ti=0;ti<FRAME.train.length-1;ti++){var a=FRAME.train[ti],b=FRAME.train[ti+1];out += '<line class="flow" x1="'+(a.x+a.w+2)+'" y1="106" x2="'+(b.x-3)+'" y2="106" marker-end="url(#arw)"/>'; }
+
+    // trainer -> policy arrows
+    out += '<line class="flow" x1="466" y1="176" x2="466" y2="300" marker-end="url(#arw)"/>';
+    out += '<line class="flow" x1="506" y1="300" x2="506" y2="176" marker-end="url(#arw)"/>';
+    out += '<text x="522" y="243" fill="#8e8878" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="0.08em">POLICY UPDATE / ROLLOUTS</text>';
+
+    out += '<text class="band-lb" x="24" y="306">PHYCODER — inference loop &middot; one decision step</text>';
+    out += '<g class="band band-infer">';
+    FRAME.infer.forEach(function(m){
+      out += '<g class="mod" tabindex="0" role="button" aria-label="'+m.t+' — show description" data-k="'+m.k+'">'+
+             '<rect x="'+m.x+'" y="'+m.y+'" width="'+m.w+'" height="'+m.h+'" rx="5"/>';
+      var tl = wrapText(m.t, 26);
+      tl.forEach(function(line,i){
+        out += '<text class="mt" x="'+(m.x+14)+'" y="'+(m.y+26+i*15)+'">'+line+'</text>';
+      });
+      out += '<text x="'+(m.x+14)+'" y="'+(m.y+m.h-12)+'" fill="rgba(243,240,231,.35)" font-size="9">'+m.n+'</text>';
+      out += '</g>';
+    });
+    out += '</g>';
+
+    // inference arrows
+    out += '<line class="flow" x1="312" y1="378" x2="338" y2="378" marker-end="url(#arw)"/>';
+    out += '<line class="flow" x1="612" y1="378" x2="638" y2="378" marker-end="url(#arw)"/>';
+    out += '<line class="flow" x1="775" y1="428" x2="775" y2="466" marker-end="url(#arw)"/>';
+    out += '<line class="flow" x1="638" y1="518" x2="612" y2="518" marker-end="url(#arw)"/>';
+    out += '<line class="flow" x1="338" y1="518" x2="312" y2="518" marker-end="url(#arw)"/>';
+    out += '<line class="flow" x1="175" y1="466" x2="175" y2="428" marker-end="url(#arw)"/>';
+
+    out += '<text x="40" y="618" fill="#8e8878" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="0.06em">BOUNDED OBSERVATIONS → NATIVE REASONING → PHYSICAL ACTION → VERIFIED FEEDBACK</text>';
+
+    svg.innerHTML = out;
+
+    var detail = {num:$('#fdNum'), title:$('#fdTitle'), body:$('#fdBody')};
+    var all = FRAME.train.concat(FRAME.infer);
+    function show(k){
+      var m = all.filter(function(x){ return x.k===k; })[0];
+      if(!m) return;
+      detail.num.textContent = m.n;
+      detail.title.textContent = m.t;
+      detail.body.textContent = m.d;
+      $$('.mod', svg).forEach(function(g){ g.classList.toggle('is-on', g.getAttribute('data-k')===k); });
+    }
+    $$('.mod', svg).forEach(function(g){
+      g.addEventListener('click', function(){ show(g.getAttribute('data-k')); });
+      g.addEventListener('keydown', function(e){
+        if(e.key==='Enter' || e.key===' '){ e.preventDefault(); show(g.getAttribute('data-k')); }
+      });
+      g.addEventListener('focus', function(){ show(g.getAttribute('data-k')); });
+    });
+    show('branch');
+
+    $$('[data-layer]').forEach(function(b){
+      b.addEventListener('click', function(){
+        $$('[data-layer]').forEach(function(x){ x.classList.remove('is-on'); x.setAttribute('aria-pressed','false'); });
+        b.classList.add('is-on'); b.setAttribute('aria-pressed','true');
+        var wrap = $('#frameWrap');
+        wrap.classList.remove('mode-all','mode-infer','mode-train');
+        wrap.classList.add('mode-'+b.getAttribute('data-layer'));
+      });
+    });
+  }
+
+  /* ---------- mechanisms ---------- */
+  function initMechanisms(R){
+    var rounds = $('#rounds');
+    if(rounds){
+      var upd = function(){
+        var t = parseInt(rounds.value,10) || 1;
+        var out = $('#roundsOut'); if(out) out.textContent = t;
+        var hf = $('#histFill'); if(hf) hf.style.width = Math.min(100, t/30*100) + '%';
+        var hc = $('#histCost'); if(hc) hc.textContent = 'O('+t+')';
+        var sf = $('#stateFill'); if(sf) sf.style.width = '14%';
+      };
+      rounds.addEventListener('input', upd);
+      upd();
+    }
+    var ratioBtn = $('#ratioBtn');
+    if(ratioBtn){
+      var balanced = false;
+      ratioBtn.addEventListener('click', function(){
+        balanced = !balanced;
+        ratioBtn.setAttribute('aria-pressed', balanced?'true':'false');
+        ratioBtn.textContent = balanced ? 'Revert to raw token share' : 'Apply SPARK 50/50 weighting';
+        var th = $('#thSeg'), ac = $('#acSeg'), left = $('#rsLeft'), right = $('#rsRight');
+        if(th) th.style.width = balanced ? '50%' : '86.6%';
+        if(ac) ac.style.width = balanced ? '50%' : '13.4%';
+        if(th) th.textContent = balanced ? '50' : '86.6';
+        if(ac) ac.textContent = balanced ? '50' : '13.4';
+        if(left) left.textContent = balanced ? 'Weighted contribution' : 'Raw token share';
+        if(right) right.textContent = balanced ? 'Thought / action, equal weight' : 'Thought / action';
+      });
+    }
+  }
+
+  /* ---------- reasoning ---------- */
+  function initReason(){
+    var caps = [
+      '801 tokens: median reasoning for a single-round decision.',
+      '1,890 reasoning tokens per recovery turn.',
+      '11,600 cumulative reasoning tokens across a multi-round episode.'
+    ];
+    var heights = [801/11600*100, 1890/11600*100, 100];
+    heights.forEach(function(v,i){$('#bar'+i).style.height=v+'%';$('#bar'+i).classList.toggle('on',i===0);});
+    $('#reasonCap').textContent=caps[0];
+    $$('[data-regime]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var i = parseInt(b.getAttribute('data-regime'),10);
+        $$('[data-regime]').forEach(function(x){ x.classList.remove('is-on'); x.setAttribute('aria-pressed','false'); });
+        b.classList.add('is-on'); b.setAttribute('aria-pressed','true');
+        for(var j=0;j<3;j++){
+          var bar = document.getElementById('bar'+j);
+          if(!bar) continue;
+          bar.classList.toggle('on', j===i);
+          bar.style.height = heights[j] + '%';
+        }
+        var c = $('#reasonCap'); if(c) c.textContent = caps[i];
+      });
+    });
+  }
+
+
+  var currentObservations=[];
+  function setObservations(m){
+    currentObservations=m&&m.observations?m.observations:[];
+    var box=$('#observationControls'),slider=$('#observationIndex');
+    if(!box)return;box.hidden=!currentObservations.length;
+    slider.max=Math.max(0,currentObservations.length-1);slider.value=0;updateObservationLabel();
+  }
+  function updateObservationLabel(){
+    var slider=$('#observationIndex'),i=Number(slider.value),o=currentObservations[i];
+    if(o)$('#observationLabel').textContent=(i+1)+' / '+currentObservations.length+' · '+o.label;
+    $('#observationPrev').disabled=i<=0;$('#observationNext').disabled=i>=currentObservations.length-1;
+  }
+  function initObservationControls(){
+    var slider=$('#observationIndex'),v=$('#stageVideo');
+    function seek(){if(!currentObservations.length)return;v.pause();v.currentTime=currentObservations[Number(slider.value)].time;updateObservationLabel();}
+    slider.addEventListener('input',seek);
+    $('#observationPrev').addEventListener('click',function(){slider.value=Math.max(0,Number(slider.value)-1);seek();});
+    $('#observationNext').addEventListener('click',function(){slider.value=Math.min(currentObservations.length-1,Number(slider.value)+1);seek();});
+    v.addEventListener('timeupdate',function(){if(!currentObservations.length)return;slider.value=Math.min(currentObservations.length-1,Math.floor(v.currentTime/2));updateObservationLabel();});
+  }
+  function initBenchmarkInspection(){
+    $('#results').addEventListener('click',inspect);
+    $('#results').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var row=e.target.closest('.brow');if(row){e.preventDefault();inspect(e);}}});
+    function inspect(e){var row=e.target.closest('.brow');if(!row)return;$$('.brow').forEach(function(r){r.classList.toggle('is-selected',r===row);r.setAttribute('aria-pressed',r===row?'true':'false');});var name=row.querySelector('.bl').firstChild.textContent,a=Number(row.querySelector('.bval').textContent),b=Number(row.querySelector('.bval.p').textContent);$('#benchmarkDetail').textContent=name+': Phycoder '+a.toFixed(1)+'% · PEAR '+b.toFixed(1)+'% · difference '+(a-b>=0?'+':'')+(a-b).toFixed(1)+' percentage points.';}
+  }
+
+  /* ---------- boot ---------- */
+  function boot(){
+    initTabs();
+    initChart();
+    buildFrame();
+    initMechanisms();
+    initReason();
+    initReveal();
+    initBars();
+    pauseOffscreen();
+    $$('video').forEach(function(v){v.addEventListener('play',function(){$$('video').forEach(function(other){if(other!==v)other.pause();});});});
+    if(reduce)setPaused(true);
+    if(reduceMQ.addEventListener)reduceMQ.addEventListener('change',function(e){reduce=e.matches;if(reduce)setPaused(true);});
+    initObservationControls();
+    initBenchmarkInspection();
+
+    var hero = $('#heroReel');
+    if(hero && !reduce && !paused){
+      var p = hero.play(); if(p && p.catch) p.catch(function(){});
+    }
+
+    Promise.all([
+      getJSON('assets/results.json'),
+      getJSON('assets/learning-curve.json'),
+      getJSON('assets/media.json')
+    ]).then(function(res){
+      var R = res[0] || FALLBACK_RESULTS;
+      var C = res[1];
+      var M = res[2];
+
+      if(!res[0] || !res[1] || !res[2]){
+        var w = $('#warnbar'); if(w) w.classList.add('on');
+      }
+
+      renderAuthors(R);
+      renderBench(R);
+
+      if(M && typeof M === 'object'){
+        MEDIA.real = Array.isArray(M.real) ? M.real : [];
+        MEDIA.sim  = Array.isArray(M.sim)  ? M.sim  : [];
+      } else {
+        MEDIA.real = []; MEDIA.sim = [];
+      }
+      renderTheater();
+
+      setCurve(C);
+      if(!C && !reduce){ setTimeout(function(){ replayTrace(); }, 380); }
+      else if(!reduce){ setTimeout(function(){ replayTrace(); }, 380); }
+    }).catch(function(){
+      var w = $('#warnbar'); if(w) w.classList.add('on');
+      renderAuthors(FALLBACK_RESULTS);
+      renderBench(FALLBACK_RESULTS);
+      renderTheater();
+      setCurve(null);
+    });
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
