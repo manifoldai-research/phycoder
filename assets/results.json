@@ -149,9 +149,6 @@
     ]
   },
   "ood": {
-    "episodes": 1080,
-    "plus_episodes": 280,
-    "pro_episodes": 800,
     "plus": 72.5,
     "pear_plus": 62.2,
     "pro": 62.4,
@@ -210,7 +207,12 @@
     "two_arm_after": 90,
     "thought_span": 52.1,
     "initialization": "Already trained Phycoder manipulation checkpoint; a separate continued-training study.",
-    "general_metric": "Unweighted mean across nine general reasoning, coding and vision benchmarks."
+    "general_metric": "Unweighted mean across nine general reasoning, coding and vision benchmarks.",
+    "gpt6_astra_standard_libero": 80.6,
+    "general_mean_gain_pp": 0.28,
+    "erqa_change_pp": 0,
+    "fastrua_erqa_change_pp": -4.25,
+    "two_arm_ratio": 6.0
   },
   "contribution_notes": {
     "*": "Equal first authorship; order decided by coin flip.",
