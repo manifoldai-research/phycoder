@@ -12,11 +12,11 @@
     },
     {
       "name": "Zhiheng Zheng",
-      "affiliation": "1"
+      "affiliation": "1,‡"
     },
     {
       "name": "Zhaolu Wang",
-      "affiliation": "3"
+      "affiliation": "3,‡"
     },
     {
       "name": "Zhuohang Li",
@@ -211,5 +211,10 @@
     "thought_span": 52.1,
     "initialization": "Already trained Phycoder manipulation checkpoint; a separate continued-training study.",
     "general_metric": "Unweighted mean across nine general reasoning, coding and vision benchmarks."
+  },
+  "contribution_notes": {
+    "*": "Equal first authorship; order decided by coin flip.",
+    "‡": "Equal second authorship.",
+    "†": "Corresponding authors."
   }
 }
